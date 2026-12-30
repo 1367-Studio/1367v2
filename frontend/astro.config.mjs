@@ -38,11 +38,28 @@ async function sanityPages() {
   }
 }
 
+// Addresses of the previous site that Google still requests (Search Console,
+// Dec 2026). Old posts with no equivalent are left as 404 on purpose.
+const OLD_URLS = Object.fromEntries(
+  Object.entries({
+    '/en': '/',
+    '/blogs': '/blog',
+    '/fr/blog': '/blog',
+    '/fr/realisations': '/fr/projects',
+    '/en/page-legale/mentions-legales': '/legal/mentions-legales',
+    '/fr/page-legale/mentions-legales': '/legal/mentions-legales',
+    '/en/page-legale/politique-de-confidentialite': '/legal/privacy-policy',
+    '/fr/page-legale/politique-de-confidentialite': '/legal/privacy-policy',
+    '/sitemap.xml': '/sitemap-index.xml',
+  }).map(([from, destination]) => [from, { status: 301, destination }]),
+);
+
 export default defineConfig({
   adapter: vercel(),
   output: 'server',
   site: SITE,
   trailingSlash: 'never',
+  redirects: OLD_URLS,
   integrations: [
     react(),
     sitemap({
