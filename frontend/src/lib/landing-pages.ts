@@ -39,6 +39,8 @@ export async function getLandingPage(key: keyof typeof landingPages): Promise<La
         { hreflang: doc.lang ?? fallback.lang, href: fallback.path },
         { hreflang: (doc.lang ?? fallback.lang) === 'fr' ? 'en' : 'fr', href: doc.alternatePath },
         { hreflang: 'x-default', href: (doc.lang ?? fallback.lang) === 'fr' ? doc.alternatePath : fallback.path },
+        // Country versions (en-GB, en-US) have no Sanity field; they come from the repo.
+        ...(fallback.alternates ?? []).filter((a) => a.hreflang.includes('-') && a.hreflang !== 'x-default'),
       ]
     : fallback.alternates;
 

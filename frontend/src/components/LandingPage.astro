@@ -19,6 +19,14 @@ interface Props {
 const { page } = Astro.props;
 const fr = page.lang === "fr";
 const SITE = "https://www.1367studio.com";
+const locale = page.region ? `${page.lang}-${page.region}` : page.lang;
+const areaServed = [
+  { code: "FR", name: "France" },
+  { code: "GB", name: "United Kingdom" },
+  { code: "US", name: "United States" },
+]
+  .filter((c) => !page.region || c.code === page.region)
+  .map((c) => ({ "@type": "Country", name: c.name }));
 
 // Same trust logos as the homepage testimonials section.
 const testimonials = await client
@@ -60,18 +68,14 @@ const jsonLd = [
     name: page.serviceName,
     description: page.description,
     url,
-    inLanguage: page.lang,
+    inLanguage: locale,
     provider: { "@id": `${SITE}/#organization` },
-    areaServed: [
-      { "@type": "Country", name: "France" },
-      { "@type": "Country", name: "United Kingdom" },
-      { "@type": "Country", name: "United States" },
-    ],
+    areaServed,
   },
   {
     "@type": "FAQPage",
     "@id": `${url}#faq`,
-    inLanguage: page.lang,
+    inLanguage: locale,
     mainEntity: page.faqs.map((f) => ({
       "@type": "Question",
       name: f.q,
@@ -98,6 +102,7 @@ const pad = "px-6 py-20 lg:px-12 lg:py-28";
   title={page.title}
   description={page.description}
   lang={page.lang}
+  region={page.region}
   alternates={page.alternates}
   jsonLd={jsonLd}
   headerTheme="dark"
