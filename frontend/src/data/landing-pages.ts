@@ -302,6 +302,7 @@ export const landingPages: Record<string, LandingPageData> = {
     ],
     relatedTitle: "À lire aussi",
     related: [
+      { label: "Agence SaaS à Marseille", href: "/fr/agence-saas-marseille" },
       { label: "Agence Sanity à Paris & Marseille", href: "/fr/agence-sanity" },
       { label: "Migration WordPress vers Sanity", href: "/fr/migration-sanity" },
       { label: "Nos projets", href: "/projects" },
@@ -313,6 +314,74 @@ export const landingPages: Record<string, LandingPageData> = {
       ctaLabel: "Réserver un appel",
     },
     breadcrumb: "Agence web Marseille",
+  },
+
+  // ─────────────────────────────────────────────────────── FR · SaaS Marseille
+  // Kept apart from the web agency page: products and software only, no
+  // brochure sites, so the two pages do not compete for the same searches.
+  frAgenceSaasMarseille: {
+    key: "frAgenceSaasMarseille",
+    lang: "fr",
+    path: "/fr/agence-saas-marseille",
+    title: "Agence SaaS à Marseille : logiciel sur mesure | 1367 Studio",
+    description:
+      "Développement de SaaS et de logiciels sur mesure à Marseille. De la première version à la production, par l’équipe qui a conçu et développé Formwise.",
+    serviceName: "Développement de SaaS et de logiciels sur mesure à Marseille",
+    eyebrow: "Agence SaaS · Marseille",
+    h1: "Agence SaaS à Marseille, de l’idée au produit utilisé.",
+    lead: "Vous avez une idée de logiciel, un tableur devenu indispensable ou une première version qui ne suit plus. Nous concevons et développons des produits SaaS et des logiciels métier, avec l’expérience de ceux que nous avons déjà mis en production.",
+    ctaLabel: "Parler de votre produit",
+    highlights: ["Basés à Marseille", "SaaS en production", "Next.js · TypeScript · Supabase"],
+    problemsTitle: "Où en est votre produit ?",
+    problems: [
+      { title: "Une idée à valider", body: "Vous connaissez le problème de vos clients, mais pas encore le produit. Nous réduisons le périmètre à ce qu’il faut pour le tester avec de vrais utilisateurs." },
+      { title: "Un tableur qui fait tourner l’activité", body: "Il est partagé, copié et parfois cassé. Nous en tirons un logiciel avec des comptes, des droits d’accès et une seule source de données." },
+      { title: "Une version qui ne suit plus", body: "Chaque ajout en casse un autre et les clients attendent. Nous auditons le code, puis décidons avec vous de ce qu’il faut garder ou reprendre." },
+    ],
+    servicesTitle: "Ce que nous développons",
+    services: [
+      { title: "Première version de SaaS", body: "Un périmètre court, une interface soignée et une base technique qui pourra grandir avec le produit." },
+      { title: "Espaces clients et rôles", body: "Un espace de travail par organisation, avec des accès adaptés à chaque profil." },
+      { title: "Paiements en ligne", body: "Paiements Stripe reliés aux inscriptions, aux adhésions ou aux commandes." },
+      { title: "Logiciels métier", body: "Plannings, dossiers, inscriptions, suivi financier : un outil construit autour de votre façon de travailler." },
+      { title: "Produits multilingues", body: "Des interfaces en plusieurs langues, prévues dès la conception." },
+      { title: "Site du produit", body: "La page qui présente et vend votre logiciel, avec un contenu que votre équipe modifie seule dans Sanity." },
+    ],
+    processTitle: "Comment naît un SaaS chez nous",
+    process: [
+      { title: "Cadrage", body: "Qui l’utilise, pour quoi faire, et ce qui peut attendre. Vous repartez avec un périmètre écrit et un devis." },
+      { title: "Maquettes", body: "Les parcours principaux, à relire et à corriger avant d’écrire le code." },
+      { title: "Développement", body: "Des livraisons régulières que vous testez en ligne, dans un dépôt de code accessible." },
+      { title: "Lancement et suite", body: "Mise en production, premiers utilisateurs, puis évolutions selon leurs retours." },
+    ],
+    proofTitle: "Ce que nous avons déjà développé",
+    cases: CASES_FR.slice(0, 2),
+    quote: QUOTE_FR,
+    local: {
+      title: "À Marseille, et à distance",
+      body: "Nous avons un bureau à Marseille et notre siège à Paris. Le cadrage peut se faire autour d’une table à Marseille ou à Aix-en-Provence, et le reste du projet en ligne si cela vous arrange.",
+      lines: ["Marseille & Paris, France", "hello@1367studio.com", "+33 7 63 85 83 88"],
+    },
+    faqTitle: "Questions fréquentes",
+    faqs: [
+      { q: "Combien coûte le développement d’un SaaS ?", a: "Cela dépend du nombre de parcours, des rôles, des paiements et des intégrations. Nous chiffrons chaque projet après le cadrage et ne publions pas de tarif fixe. Réduire la première version reste le meilleur moyen de maîtriser le budget." },
+      { q: "Avez-vous déjà développé un SaaS ?", a: "Oui. Nous avons conçu et développé Formwise, une plateforme de gestion pour associations et établissements privés. Envol Culture l’utilise chaque jour pour plus de 300 élèves." },
+      { q: "Quelles technologies utilisez-vous ?", a: "Next.js et TypeScript pour l’application, Supabase pour les données et les comptes, Stripe pour les paiements. Nous adaptons ce choix si votre projet ou votre équipe l’exige." },
+      { q: "Pouvez-vous reprendre un logiciel existant ?", a: "Oui. Nous commençons par un audit du code et des usages, puis nous vous disons ce qui peut être conservé." },
+      { q: "SaaS ou logiciel sur mesure, quelle différence ?", a: "Un SaaS est vendu à plusieurs clients par abonnement. Un logiciel sur mesure sert votre propre entreprise. Un outil interne peut aussi devenir un SaaS, à condition de séparer dès le départ les données de chaque organisation." },
+    ],
+    relatedTitle: "À lire aussi",
+    related: [
+      { label: "Formwise, un SaaS pour associations et écoles", href: "/projects/formwise" },
+      { label: "Agence web à Marseille", href: "/fr/agence-web-marseille" },
+      { label: "Agence Sanity à Paris & Marseille", href: "/fr/agence-sanity" },
+    ],
+    closing: {
+      title: "Votre produit mérite une première version.",
+      description: "Décrivez-nous le problème à résoudre et qui le rencontre. Nous revenons vers vous avec un premier périmètre et la prochaine étape.",
+      ctaLabel: "Parler de votre produit",
+    },
+    breadcrumb: "Agence SaaS Marseille",
   },
 
   // ─────────────────────────────────────────────────────── FR · Migration
