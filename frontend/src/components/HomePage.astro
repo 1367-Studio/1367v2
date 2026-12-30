@@ -123,7 +123,7 @@ const trustBrands = withLogo(projectSection?.brands).length
     heroDescription={t?.heroDescription ?? hero?.description ??
       "Official Sanity partner for SaaS founders and product teams whose site no longer sells what they've built."}
     heroCtaLabel={t?.ctaLabel ?? hero?.ctaLabel ?? "BOOK A CALL"}
-    heroCtaHref={hero?.ctaHref ?? "/contact"}
+    heroCtaHref={localizeHref(hero?.ctaHref ?? "/contact", lang)}
     title={t?.projectTitle ?? projectSection?.title ??
       "Every month on a stack that can't keep up costs you leads, speed and your team's time."}
     subtitle={fr ? "" : (projectSection?.subtitle ?? "")}
@@ -138,7 +138,7 @@ const trustBrands = withLogo(projectSection?.brands).length
     subtitle={hero?.subtitle ?? ""}
     description={hero?.description ?? "We build digital experiences that scale with your business."}
     ctaLabel={hero?.ctaLabel ?? "BOOK A CALL"}
-    ctaHref={hero?.ctaHref ?? "/contact"}
+    ctaHref={localizeHref(hero?.ctaHref ?? "/contact", lang)}
     videoUrl={hero?.videoUrl}
   /> */
   }
@@ -195,7 +195,7 @@ const trustBrands = withLogo(projectSection?.brands).length
     title={featuredCase?.title ?? "Temporary Staffing Platform & Custom Website"}
     description={featuredCase?.description ?? "We supported ADD Temp in the design and development of a complete digital platform dedicated to temporary workforce management. To create a centralized hub to efficiently manage applicants, job offers and client relations, while delivering a smooth and modern user experience."}
     ctaLabel={featuredCase?.ctaLabel ?? "VIEW PROJECT"}
-    ctaHref={featuredCase?.ctaHref ?? "/contact"}
+    ctaHref={localizeHref(featuredCase?.ctaHref ?? "/contact", lang)}
     imageSrc={featuredCase?.image ? urlFor(featuredCase.image) : undefined}
     cardTitle={featuredCase?.cardTitle ?? "Offre d'emploi Macon, VRD (H/F), Nimes (30)"}
     cardSubtitle={featuredCase?.cardSubtitle ?? "Sous la responsabilité du chef de chantier, vous aurez pour mission : Sécurisation du chantier"}
@@ -208,7 +208,7 @@ const trustBrands = withLogo(projectSection?.brands).length
     title={featuredCase2?.title ?? ""}
     description={featuredCase2?.description}
     ctaLabel={featuredCase2?.ctaLabel ?? "VIEW PROJECT"}
-    ctaHref={featuredCase2?.ctaHref ?? "/contact"}
+    ctaHref={localizeHref(featuredCase2?.ctaHref ?? "/contact", lang)}
     panelTitle={featuredCase2?.panelTitle}
     items={featuredCase2?.items ?? []}
   /> */
@@ -224,6 +224,6 @@ const trustBrands = withLogo(projectSection?.brands).length
     title={t?.letsBuildTitle ?? letsBuild.title}
     description={t?.letsBuildDescription ?? letsBuild.description}
     ctaLabel={t?.ctaLabel ?? letsBuild.ctaLabel}
-    ctaHref={letsBuild?.ctaHref ?? "/contact"}
+    ctaHref={localizeHref(letsBuild?.ctaHref ?? "/contact", lang)}
   />
 </Layout>

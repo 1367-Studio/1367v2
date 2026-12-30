@@ -37,7 +37,7 @@ export function frenchProject(slug: string | undefined, fromSanity?: ProjectCopy
 
 /**
  * Sends an internal link to its French version when one exists. Pages without
- * a French version (contact, about, blog, legal) keep their English URL.
+ * a French version (about, blog, legal) keep their English URL.
  */
 export function localizeHref(href: string, lang: Lang): string;
 export function localizeHref(href: string | undefined, lang: Lang): string | undefined;
@@ -45,6 +45,7 @@ export function localizeHref(href: string | undefined, lang: Lang): string | und
   if (lang !== "fr" || !href) return href;
   if (href === "/") return "/fr";
   if (href === "/projects") return "/fr/projects";
+  if (href === "/contact") return "/fr/contact";
   const slug = href.match(/^\/projects\/([^/#?]+)$/)?.[1];
   return slug && PROJECTS_FR[slug] ? `/fr${href}` : href;
 }
@@ -62,6 +63,7 @@ const LABELS_FR: Record<string, string> = {
   "get in touch": "Nous contacter",
   "privacy policy": "Politique de confidentialité",
   "legal notice": "Mentions légales",
+  "london, uk (remote)": "Londres, Royaume-Uni (à distance)",
 };
 
 /** Menu labels come from Sanity in English; unknown ones are left as they are. */

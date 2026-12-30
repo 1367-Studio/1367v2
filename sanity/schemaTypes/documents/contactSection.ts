@@ -34,5 +34,22 @@ export default {
       type: 'string',
       initialValue: 'Submit',
     },
+    {
+      name: 'title_fr',
+      title: 'Page Title (French)',
+      description: 'Empty French fields use the default text of the site.',
+      type: 'string',
+    },
+    {
+      name: 'connectTitle_fr',
+      title: 'Connect Block Title (French)',
+      type: 'text',
+      rows: 2,
+    },
+    {
+      name: 'submitLabel_fr',
+      title: 'Form Button Label (French)',
+      type: 'string',
+    },
   ],
 }

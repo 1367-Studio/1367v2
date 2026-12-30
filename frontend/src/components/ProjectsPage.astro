@@ -2,7 +2,7 @@
 import { client } from "@/lib/sanity";
 import { projectCoverVideoBySlug } from "@/lib/local-video";
 import FeaturedCase3 from "@/components/FeaturedCase3.astro";
-import { alternatesFor, frenchProject, type Lang } from "@/lib/i18n";
+import { localizeHref, alternatesFor, frenchProject, type Lang } from "@/lib/i18n";
 import Layout from "@/layouts/Layout.astro";
 import ProjectsGrid from "@/components/ProjectsGrid.astro";
 import ProjectsOverview from "@/components/ProjectsOverview.astro";
@@ -80,5 +80,6 @@ const [page, featuredCase3] = await Promise.all([
       ? "Nous créons des sites, des plateformes et des logiciels sur mesure pour les équipes qui veulent avancer."
       : "We work with ambitious teams to create brands, websites, and software that help organizations move forward."}
     ctaLabel={fr ? "Réserver un appel" : undefined}
+    ctaHref={localizeHref("/contact", lang)}
   />
 </Layout>

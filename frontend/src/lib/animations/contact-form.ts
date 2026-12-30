@@ -1,5 +1,20 @@
 import { submitLead } from '@/lib/tracking'
 
+const MESSAGES = {
+  en: {
+    sending: 'Sending…',
+    sent: 'Thanks, your message was sent.',
+    failed: 'Something went wrong. Please try again.',
+    network: 'Network error. Please try again.',
+  },
+  fr: {
+    sending: 'Envoi en cours…',
+    sent: 'Merci, votre message a bien été envoyé.',
+    failed: 'Une erreur est survenue. Veuillez réessayer.',
+    network: 'Problème de connexion. Veuillez réessayer.',
+  },
+}
+
 function closeDropdown() {
   document.getElementById('source-list')?.classList.add('hidden')
   const trigger = document.getElementById('source-trigger')
@@ -73,15 +88,16 @@ export function initContactForm(): void {
   const status = document.getElementById('contact-status')
 
   // Back from a no-JS form post (see /api/contact).
+  const t = form?.dataset.lang === 'fr' ? MESSAGES.fr : MESSAGES.en
   const params = new URLSearchParams(window.location.search)
-  if (status && params.has('sent')) status.textContent = 'Thanks, your message was sent.'
-  if (status && params.has('error')) status.textContent = 'Something went wrong. Please try again.'
+  if (status && params.has('sent')) status.textContent = t.sent
+  if (status && params.has('error')) status.textContent = t.failed
 
   form?.addEventListener('submit', async (event) => {
     event.preventDefault()
     if (!status) return
 
-    status.textContent = 'Sending…'
+    status.textContent = t.sending
     const data = Object.fromEntries(new FormData(form)) as Record<string, string>
 
     try {
@@ -96,11 +112,11 @@ export function initContactForm(): void {
         form: 'contact-page',
       })
       status.textContent = ok
-        ? 'Thanks, your message was sent.'
-        : 'Something went wrong. Please try again.'
+        ? t.sent
+        : t.failed
       if (ok) form.reset()
     } catch {
-      status.textContent = 'Network error. Please try again.'
+      status.textContent = t.network
     }
   })
 }

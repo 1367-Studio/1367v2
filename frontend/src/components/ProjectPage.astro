@@ -10,7 +10,7 @@ import ProjectsTestimonial from "@/components/ProjectsTestimonial.astro";
 import LetsBuild from "@/components/LetsBuild.astro";
 import type { ProjectData } from "@/lib/projects";
 import { getProjectSectionVideo } from "@/lib/local-video";
-import { alternatesFor, type Lang } from "@/lib/i18n";
+import { localizeHref, alternatesFor, type Lang } from "@/lib/i18n";
 
 interface Props {
   slug: string;
@@ -120,5 +120,6 @@ const description =
       ? "Nous créons des sites, des plateformes et des logiciels sur mesure pour les équipes qui veulent avancer."
       : "We work with ambitious teams to create brands, websites, and software that help organizations move forward."}
     ctaLabel={fr ? "Réserver un appel" : undefined}
+    ctaHref={localizeHref("/contact", lang)}
   /></Layout
 >

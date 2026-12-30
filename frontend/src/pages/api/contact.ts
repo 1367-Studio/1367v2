@@ -60,8 +60,9 @@ export const POST: APIRoute = async ({ request, redirect, cookies }) => {
     return json({ error: "Invalid request body" }, 400);
   }
 
+  const contactPage = payload.page === "/fr/contact" ? "/fr/contact" : "/contact";
   const respond = (body: { ok?: boolean; error?: string }, status: number) =>
-    isFormPost ? redirect(body.ok ? "/contact?sent=1" : "/contact?error=1", 303) : json(body, status);
+    isFormPost ? redirect(`${contactPage}?${body.ok ? "sent" : "error"}=1`, 303) : json(body, status);
 
   // Honeypot filled → bot. Pretend it worked so it doesn't retry.
   if (clip(payload.botcheck)) return respond({ ok: true }, 200);
