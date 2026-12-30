@@ -91,12 +91,14 @@ const brandsWithDims = brands.map((brand) => ({
         }
       </h1>
 
-      <div id="hero-aside" class="flex items-end gap-6 will-change-[transform,opacity]">
+      {/* initHero fades this row's children, not the row: a transform or opacity
+          here would isolate the description's difference blend from the video. */}
+      <div id="hero-aside" class="flex items-end gap-6">
         {
           heroDescription && (
             <p
               data-reveal-entry
-              class="max-w-[216px] font-[Geist_Mono] text-[12px] font-normal uppercase leading-[1.2] tracking-[-0.01em] text-[#4d4d4d]"
+              class="max-w-[216px] font-[Geist_Mono] text-[12px] font-normal uppercase leading-[1.2] tracking-[-0.01em] text-white/70 mix-blend-difference"
             >
               {heroDescription}
             </p>

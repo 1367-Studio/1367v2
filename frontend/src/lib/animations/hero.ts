@@ -23,6 +23,10 @@ export function initHero(): void {
 
   if (!wrapper || !frame || !video || !overlay || !content) return
 
+  // Faded one by one so the row itself never becomes a stacking context, which
+  // would cut the description's difference blend off from the video behind it.
+  const asideItems = Array.from(aside?.children ?? []) as HTMLElement[]
+
   const START_SCALE = window.innerWidth < 1024 ? 0.65 : 0.55
   const skipIntro = hasBarbaTransitioned()
 
@@ -139,10 +143,10 @@ export function initHero(): void {
       headline.style.opacity = String(1 - exit)
       headline.style.transform = `translate3d(0, ${140 * exit}px, 0)`
     }
-    if (aside) {
-      aside.style.opacity = String(1 - exit)
-      aside.style.transform = `translate3d(0, ${140 * exit}px, 0)`
-    }
+    asideItems.forEach((item) => {
+      item.style.opacity = String(1 - exit)
+      item.style.transform = `translate3d(0, ${140 * exit}px, 0)`
+    })
 
     if (videoReady && video.duration) {
       const t = p * video.duration
