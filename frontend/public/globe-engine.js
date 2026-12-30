@@ -11,6 +11,7 @@
       city: "London",
       country: "United Kingdom",
       tz: "Europe/London",
+      remote: true, // no office here, the card says so
       lat: 51.5074,
       lon: -0.1278,
       dx: 8,
@@ -41,6 +42,7 @@
       city: "Florianópolis",
       country: "Brazil",
       tz: "America/Sao_Paulo",
+      remote: true,
       lat: -27.5954,
       lon: -48.548,
       dx: 0,
@@ -182,6 +184,7 @@
   function buildCards() {
     cardsLayer.innerHTML = "";
     cardEls = {};
+    const remoteLabel = document.documentElement.lang.startsWith("fr") ? "À DISTANCE" : "REMOTE";
     CITIES.forEach((c) => {
       const el = document.createElement("div");
       el.className = "gcard";
@@ -195,7 +198,7 @@
         c.city +
         "</span>" +
         '<span class="gsub">' +
-        c.country.toUpperCase() +
+        (c.remote ? remoteLabel : c.country.toUpperCase()) +
         ' <span class="gdot">·</span> <span class="gclock" data-tz="' +
         c.tz +
         '">--:--</span></span>' +
