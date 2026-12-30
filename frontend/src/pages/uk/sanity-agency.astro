@@ -1,0 +1,8 @@
+---
+import LandingPage from "@/components/LandingPage.astro";
+import { getLandingPage } from "@/lib/landing-pages";
+
+const page = await getLandingPage("ukSanityAgency");
+---
+
+<LandingPage page={page} />

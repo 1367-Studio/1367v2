@@ -6,7 +6,9 @@
  * the three published case studies and their real testimonials. No invented
  * clients, prices or timelines.
  *
- * FR ↔ EN pairs share `alternates` so each page emits hreflang for both.
+ * FR ↔ EN pairs share `alternates` so each page emits hreflang for both. The UK
+ * and US pages join the Sanity set and must keep their own content: near-copies
+ * per country are what Google treats as doorway pages.
  */
 
 export type Lang = "en" | "fr";
@@ -14,6 +16,8 @@ export type Lang = "en" | "fr";
 export interface LandingPageData {
   key: string;
   lang: Lang;
+  /** Country the page is written for. Unset on pages that serve every market. */
+  region?: "GB" | "US";
   path: string;
   alternates?: { hreflang: string; href: string }[];
   title: string;
@@ -46,6 +50,8 @@ export interface LandingPageData {
 const SANITY_PAIR = [
   { hreflang: "fr", href: "/fr/agence-sanity" },
   { hreflang: "en", href: "/sanity-agency" },
+  { hreflang: "en-GB", href: "/uk/sanity-agency" },
+  { hreflang: "en-US", href: "/us/sanity-agency" },
   { hreflang: "x-default", href: "/sanity-agency" },
 ];
 
@@ -555,6 +561,140 @@ export const landingPages: Record<string, LandingPageData> = {
       ctaLabel: "Book a call",
     },
     breadcrumb: "Next.js agency",
+  },
+
+  // ─────────────────────────────────────────────────────────── UK · Sanity
+  ukSanityAgency: {
+    key: "ukSanityAgency",
+    lang: "en",
+    region: "GB",
+    path: "/uk/sanity-agency",
+    alternates: SANITY_PAIR,
+    title: "Sanity Agency for UK Teams | 1367 Studio",
+    description:
+      "Official Sanity agency partner working remotely with UK teams from France, one hour ahead of London. Sanity rebuilds, Studio rescues and English–French sites.",
+    serviceName: "Sanity CMS development for UK companies",
+    eyebrow: "Sanity agency · UK teams",
+    h1: "A Sanity agency for UK teams, one hour away.",
+    lead: "You want specialists who know Sanity well, without a long agency chain between you and the people writing the code. We’re an official Sanity partner based in France. We work remotely with UK teams, in English, on almost the same working day.",
+    ctaLabel: "Book a call",
+    highlights: ["Official Sanity agency partner", "One hour ahead of London", "English and French"],
+    problemsTitle: "Why UK teams look for a Sanity specialist",
+    problems: [
+      { title: "The Studio was built, then left", body: "The agency that set it up has moved on and nobody wants to touch the schemas. We audit what is there and improve it, without starting again." },
+      { title: "Organising content takes a spreadsheet", body: "Page copy, product details and team bios live in several places. We bring them into one content model, so a change is made once." },
+      { title: "France is the next market", body: "The English site works, but the French version is a copy that is always out of date. We structure both languages in the same Studio." },
+    ],
+    servicesTitle: "What we do for UK teams",
+    services: [
+      { title: "Studio audit and rescue", body: "A review of your schemas, queries and editing experience, with a prioritised list of what to fix first." },
+      { title: "New Sanity builds", body: "Content model, customised Studio and a Next.js front end in TypeScript, delivered as one project." },
+      { title: "English and French sites", body: "Both languages managed side by side in Sanity, with the right hreflang tags. We work in both every day." },
+      { title: "CMS migrations", body: "WordPress, Contentful and custom CMS content moved to Sanity, with URLs, metadata and redirects carried over." },
+      { title: "Editor training", body: "Live sessions with the people who will use the Studio, before launch rather than after." },
+      { title: "Ongoing improvements", body: "New content types, pages and Studio changes once the site is live." },
+    ],
+    processTitle: "How a remote project runs",
+    process: [
+      { title: "First call", body: "A video call during UK office hours about your content, your team and what is blocking you." },
+      { title: "Written scope", body: "A proposal that says what is included, what is not, and what we need from you." },
+      { title: "Shared previews", body: "Each change has a preview link, so you review the real site instead of a status report." },
+      { title: "Launch and handover", body: "Redirects and SEO checks, editor training, and code in a repository your developers can follow." },
+    ],
+    proofTitle: "Recent work",
+    cases: CASES_EN,
+    local: {
+      title: "Based in France, working with the UK",
+      body: "Our offices are in Paris and Marseille. We don’t have a UK office, and work with UK teams remotely. When it is 9:00 in London it is 10:00 for us, so calls and quick questions fit a normal working day.",
+      lines: ["Paris & Marseille, France", "hello@1367studio.com", "+33 7 63 85 83 88"],
+    },
+    faqTitle: "Questions from UK teams",
+    faqs: [
+      { q: "Do you have an office in the UK?", a: "No. Our offices are in Paris and Marseille, and we work with UK teams remotely. Workshops can happen in person when that is useful." },
+      { q: "Can we share personal data with an agency in France?", a: "The ICO lists every country in the European Economic Area, including France, as having full adequacy under UK data protection rules. If a project gives us access to personal data, we agree on how it is handled before we start." },
+      { q: "Can you take over a Sanity project built by another agency?", a: "Yes. We start with an audit of the schemas, the Studio and the front end, then agree with you on what to keep and what to change." },
+      { q: "Can you work alongside our developers?", a: "Yes. We can handle the content model and Studio while your team keeps the front end, or deliver the whole project. Changes go through pull requests your developers can review." },
+      { q: "How much does a Sanity project cost?", a: "We scope each project after a first call, based on the amount of content, the number of content types and the integrations. We don’t publish fixed prices." },
+    ],
+    relatedTitle: "Related",
+    related: [
+      { label: "Migrate from WordPress or Contentful to Sanity", href: "/sanity-migration" },
+      { label: "Next.js development agency", href: "/nextjs-agency" },
+      { label: "How we use AI in content management", href: "/blog/how-we-use-ai-in-content-management" },
+    ],
+    closing: {
+      title: "Tell us what your Studio can’t do.",
+      description: "Send us your site and what is slowing your team down. We’ll come back with a first opinion and the next step.",
+      ctaLabel: "Book a call",
+    },
+    breadcrumb: "Sanity agency UK",
+  },
+
+  // ─────────────────────────────────────────────────────────── US · Sanity
+  usSanityAgency: {
+    key: "usSanityAgency",
+    lang: "en",
+    region: "US",
+    path: "/us/sanity-agency",
+    alternates: SANITY_PAIR,
+    title: "Sanity Development Agency for US Companies | 1367 Studio",
+    description:
+      "Official Sanity agency partner and Sanity Pioneer working remotely with US product and marketing teams. Sanity Studio, Next.js and AI content workflows.",
+    serviceName: "Sanity development for US companies",
+    eyebrow: "Sanity development agency · US teams",
+    h1: "Sanity development for US product teams.",
+    lead: "Your developers should be working on the product, not on the marketing site’s backlog. We’re an official Sanity partner that takes the content platform off their plate: the model, the Studio, the Next.js front end and the AI workflows around it.",
+    ctaLabel: "Book a call",
+    highlights: ["Official Sanity agency partner", "Sanity Pioneers program", "Calls in US East Coast mornings"],
+    problemsTitle: "What we take off your team’s plate",
+    problems: [
+      { title: "The website backlog never moves", body: "Launch pages compete with product work, and product wins. We own the site as a separate workstream and give marketing the blocks to build pages." },
+      { title: "AI content with nobody in control", body: "Generated copy is easy to make and hard to trust. We put agents inside a structured workflow, where a person approves every change." },
+      { title: "The CMS can’t feed the product", body: "The same content is needed on the site, in the app and in the docs. Sanity stores it once and serves it everywhere through an API." },
+    ],
+    servicesTitle: "What we build",
+    services: [
+      { title: "Marketing sites on Sanity", body: "Page-building blocks your marketers control, on a Next.js front end built for Core Web Vitals and search." },
+      { title: "AI agents for content", body: "Agents that draft, translate, tag and check content in Sanity. Their work arrives as drafts, never as live pages." },
+      { title: "Content for product and docs", body: "One model behind the website, the app and the help center, with typed queries in TypeScript." },
+      { title: "Custom Studio tools", body: "Inputs, previews and review steps designed around how your team approves and ships content." },
+      { title: "CMS migrations", body: "Scripted moves from WordPress, Contentful or a home-grown CMS that can be tested and repeated before the switch." },
+      { title: "Expansion into France", body: "A French version of your site in the same Studio, built by a team that works in both languages." },
+    ],
+    processTitle: "How we work across time zones",
+    process: [
+      { title: "Kickoff call", body: "A video call in your morning to agree on goals, content and who decides what." },
+      { title: "Scope and content model", body: "A written scope, then Sanity schemas your editors and developers review before we build." },
+      { title: "Progress while you’re offline", body: "Our day starts before yours. You find preview links and written notes ready to review." },
+      { title: "Launch and handoff", body: "Redirects, SEO checks and training, with code and schemas your team can take over." },
+    ],
+    proofTitle: "Products and sites we’ve shipped",
+    cases: CASES_EN,
+    local: {
+      title: "Based in France, connected to the Sanity team",
+      body: "Our offices are in Paris and Marseille, and we work with US teams remotely. In September 2026 our founder joined the Sanity Pioneers workshop in New York, building agents and workflows alongside Sanity engineers.",
+      lines: ["Paris & Marseille, France", "hello@1367studio.com", "+33 7 63 85 83 88"],
+    },
+    faqTitle: "Questions from US teams",
+    faqs: [
+      { q: "How do you handle the time difference?", a: "Paris is usually six hours ahead of New York and nine ahead of San Francisco. We hold calls in East Coast mornings and handle the rest in writing, with preview links. For West Coast teams, most of the work is asynchronous." },
+      { q: "Do you have a US office?", a: "No. Our offices are in Paris and Marseille, France, and US projects run remotely." },
+      { q: "What does being a Sanity Pioneer mean?", a: "Sanity Pioneers is a Sanity community program. Through it we try new features early and work on them directly with Sanity’s engineers. We’re also an official Sanity agency partner." },
+      { q: "Will AI publish content without us knowing?", a: "No. In the workflows we build, generated content is saved as a draft and a person on your team decides whether it goes live." },
+      { q: "How is a project priced?", a: "Each project gets its own written scope after a first call. The price depends on the content volume, the content model and the integrations. We don’t publish fixed prices." },
+    ],
+    relatedTitle: "Related",
+    related: [
+      { label: "Everything NYC 2026, as a Sanity Pioneer", href: "/blog/everything-nyc-2026" },
+      { label: "Agents in the workflow, people at the top", href: "/blog/agents-in-the-workflow-people-at-the-top" },
+      { label: "Migrate to Sanity", href: "/sanity-migration" },
+    ],
+    closing: {
+      title: "Get the site off your product backlog.",
+      description: "Tell us what your team keeps postponing. We’ll come back with a clear scope and the next step.",
+      ctaLabel: "Book a call",
+    },
+    breadcrumb: "Sanity agency US",
   },
 };
 

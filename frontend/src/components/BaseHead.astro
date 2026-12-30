@@ -17,6 +17,8 @@ export interface Props {
   noindex?: boolean;
   /** Page language. French landing pages pass "fr". */
   lang?: "en" | "fr";
+  /** Country a regional English page is written for. */
+  region?: "GB" | "US";
   /** hreflang alternates (absolute or root-relative), including this page. */
   alternates?: { hreflang: string; href: string }[];
   /** Extra JSON-LD nodes for this page (FAQPage, Service, BreadcrumbList…). */
@@ -40,6 +42,7 @@ const {
   type = "website",
   noindex = false,
   lang = "en",
+  region,
   alternates = [],
   jsonLd: pageJsonLd = [],
 } = Astro.props;
@@ -48,8 +51,8 @@ const {
 const siteOrigin = Astro.site ?? new URL("https://www.1367studio.com");
 const canonical = new URL(Astro.url.pathname, siteOrigin).href;
 const ogImage = new URL(image, siteOrigin).href;
-const ogLocale = lang === "fr" ? "fr_FR" : "en_US";
-const ogLocaleAlternates = lang === "fr" ? ["en_US"] : ["en_GB"];
+const ogLocale = lang === "fr" ? "fr_FR" : region === "GB" ? "en_GB" : "en_US";
+const ogLocaleAlternates = lang === "fr" || region === "GB" ? ["en_US"] : ["en_GB"];
 const hreflangs = alternates.map((a) => ({
   hreflang: a.hreflang,
   href: new URL(a.href, siteOrigin).href,

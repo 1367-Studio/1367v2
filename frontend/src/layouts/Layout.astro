@@ -38,17 +38,19 @@ interface Props {
   headerTheme?: 'light' | 'dark';
   hideFooter?: boolean;
   lang?: "en" | "fr";
+  /** Country a regional English page is written for. */
+  region?: "GB" | "US";
   alternates?: { hreflang: string; href: string }[];
   jsonLd?: Record<string, unknown>[];
 }
 
-const { title, description, image, type, noindex, headerTheme, hideFooter, lang = "en", alternates, jsonLd } = Astro.props;
+const { title, description, image, type, noindex, headerTheme, hideFooter, lang = "en", region, alternates, jsonLd } = Astro.props;
 ---
 
 <!doctype html>
-<html lang={lang}>
+<html lang={region ? `${lang}-${region}` : lang}>
   <head>
-    <BaseHead title={title} description={description} image={image} type={type} noindex={noindex} lang={lang} alternates={alternates} jsonLd={jsonLd} />
+    <BaseHead title={title} description={description} image={image} type={type} noindex={noindex} lang={lang} region={region} alternates={alternates} jsonLd={jsonLd} />
     {markdownPath && <link rel="alternate" type="text/markdown" href={markdownPath} />}
     <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
     {/* Fonts are self-hosted (see global.css); preload the two used above the fold. */}
