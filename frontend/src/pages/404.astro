@@ -11,12 +11,12 @@ const data = await client.fetch(
   }`
 );
 
-const title = data?.title ?? "Page not Found";
-const ctaLabel = data?.ctaLabel ?? "go back to home";
+const title = data?.title ?? "Page not found";
+const ctaLabel = data?.ctaLabel ?? "Back to home";
 const ctaHref = data?.ctaHref ?? "/";
 ---
 
-<Layout title="Page not Found — 1367 Studio" description="This page doesn't exist.">
+<Layout title="Page not found — 1367 Studio" description="This page doesn't exist.">
   <section class="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-black" data-header-theme="light">
 
     <!-- Text + 3D group -->
