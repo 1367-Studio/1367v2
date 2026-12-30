@@ -1,0 +1,47 @@
+{
+  "formwise": {
+    "seoTitle": "Formwise : SaaS pour écoles et associations | 1367 Studio",
+    "seoDescription": "Comment 1367 Studio a conçu et développé Formwise, la plateforme de gestion qu’Envol Culture utilise chaque jour pour plus de 300 élèves.",
+    "title": "Formwise",
+    "excerpt": "Une seule plateforme. Une gestion associative plus simple.",
+    "cardExcerpt": "Un SaaS de gestion pour associations et établissements privés. Envol Culture y gère plus de 300 élèves chaque jour.",
+    "heroService": "Design produit et développement SaaS",
+    "heroIndustry": "Logiciel de gestion d’associations",
+    "overviewTitle": "Redonner aux associations du temps pour l’essentiel.",
+    "overviewBody": "Derrière chaque association, une équipe jongle entre sa mission et l’administratif du quotidien. Tableurs éparpillés, outils déconnectés et tâches répétitives compliquent ce travail. Nous avons créé Formwise pour réunir adhésions, paiements, événements, communication et finances sur une seule plateforme. Avec un espace membre dédié et des fonctions multilingues, Formwise aide les organisations à coordonner leurs activités et à garder le lien avec leur communauté. L’objectif est simple : alléger l’administratif pour que chacun se consacre aux projets et aux relations qui donnent du sens à l’association.",
+    "whatWeDidTitle": "Des processus complexes, un quotidien plus simple.",
+    "whatWeDidBody": "Nous avons conçu et développé Formwise comme un produit SaaS complet, qui relie le site public, la plateforme de gestion et l’espace membre. Construit avec Next.js, TypeScript et Supabase, il donne à chaque organisation son propre espace de travail, avec des accès par rôle. Formulaires d’inscription configurables, paiements Stripe, gestion des événements et outils financiers accompagnent le quotidien, tandis que les interfaces multilingues et les outils de communication s’adressent à des communautés variées. Chaque parcours a été pensé à partir des besoins concrets des administrateurs et des membres.",
+    "testimonialQuote": "Nous utilisons Formwise pour gérer plus de 300 élèves au quotidien. 1367 Studio a construit une plateforme fiable et claire, parfaitement adaptée aux besoins d’une école moderne.",
+    "testimonialAuthor": "Jean-Marc Caboni, directeur d’établissement, Envol Culture"
+  },
+  "asr-temp": {
+    "seoTitle": "ASR Temp : site et plateforme d’intérim | 1367 Studio",
+    "seoDescription": "Comment 1367 Studio a conçu et développé le site et la plateforme d’intérim d’ASR Temp : candidats, offres d’emploi et relation client au même endroit.",
+    "title": "ASR Temp",
+    "excerpt": "Plateforme d’intérim et site web sur mesure",
+    "cardExcerpt": "Une plateforme d’intérim et un site sur mesure qui réunissent candidats, offres d’emploi et relation client.",
+    "heroService": "Design et développement",
+    "heroIndustry": "Travail temporaire",
+    "overviewTitle": "Rapprocher les talents et les entreprises en toute confiance.",
+    "overviewBody": "Le recrutement temporaire repose sur la rapidité, la clarté et la confiance. Pour ASR Temp, nous avons créé un site moderne et multilingue, pensé pour deux publics distincts : les entreprises qui recherchent des talents et les candidats en quête d’opportunités. Une navigation claire et des sections dédiées rendent les services de l’agence faciles à parcourir, et chacun trouve l’information dont il a besoin. Le résultat : une présence en ligne accueillante, qui met en avant l’expertise d’ASR Temp, inspire confiance et facilite la prise de contact.",
+    "whatWeDidTitle": "Un site de recrutement pensé pour ses utilisateurs.",
+    "whatWeDidBody": "Nous avons conçu et développé un site multilingue avec des parcours dédiés aux entreprises et aux candidats. Des contenus clairs, une navigation intuitive et une mise en page responsive rendent les services d’ASR Temp accessibles sur tous les appareils. Construit avec Next.js et Sanity, le site laisse à l’équipe la maîtrise de ses contenus et lui donne une base souple pour évoluer.",
+    "testimonialQuote": "Notre nouveau site reflète qui nous sommes et rend nos services plus faciles à comprendre. Les entreprises et les candidats trouvent rapidement l’information dont ils ont besoin, et notre équipe met facilement le contenu à jour.",
+    "testimonialAuthor": "Abdel Ghodbane, CEO, ASR Temp Group"
+  },
+  "strat-eclosia": {
+    "seoTitle": "Strat Éclosia : site de conseil en stratégie | 1367 Studio",
+    "seoDescription": "Comment 1367 Studio a créé le site sur mesure de Strat Éclosia pour présenter son expertise, ses offres et son positionnement en conseil stratégique.",
+    "title": "Strat Éclosia",
+    "excerpt": "L’expertise stratégique de Strat Éclosia.",
+    "cardExcerpt": "Un site sur mesure qui met en valeur l’expertise, les offres et le positionnement d’un cabinet de conseil en stratégie.",
+    "heroService": "Stratégie, web design et développement",
+    "heroIndustry": "Conseil en stratégie",
+    "overviewTitle": "De l’expertise stratégique à une présence en ligne claire.",
+    "overviewBody": "Strat Éclosia aide les dirigeants et les organisations à transformer leurs ambitions en stratégies claires, structurées et durables. Forte de plus de 20 ans d’expérience dans plusieurs secteurs, sa fondatrice, Cévrine Bard, avait besoin d’une présence en ligne à la hauteur de son expertise et de son approche très personnalisée.\n\nLe défi : faire d’une offre de conseil complexe une expérience simple et engageante. Nous avons construit une structure claire autour du positionnement, de la méthode et des services de Strat Éclosia, pour que les futurs clients comprennent plus facilement la valeur du cabinet et passent à l’étape suivante.\n\nLe résultat est un site moderne et ciblé, conçu pour renforcer la crédibilité, valoriser l’expertise et accompagner le développement de la marque Strat Éclosia.",
+    "whatWeDidTitle": "La stratégie rencontre la clarté numérique.",
+    "whatWeDidBody": "Nous avons travaillé avec Strat Éclosia pour traduire son positionnement stratégique en une expérience numérique cohérente.\n\nDe la structure du parcours utilisateur au travail sur les messages, jusqu’au design et au développement du site, chaque élément a été créé pour rendre l’offre plus facile à comprendre et la marque plus mémorable.\n\nLe site a été développé avec Next.js et le CMS headless Sanity, pour de bonnes performances, des bases SEO solides et une grande liberté sur les contenus. L’identité visuelle et l’expérience restent fidèles à la promesse de Strat Éclosia : un accompagnement stratégique sur mesure, pragmatique et orienté résultats.",
+    "testimonialQuote": "Je suis 100 % ravie du travail réalisé. Le résultat est un site web qui correspond parfaitement à mon activité et à mon image, tout en étant conçu pour la performance et le référencement. Je recommande sans hésiter.",
+    "testimonialAuthor": "Cévrine Bard, fondatrice, Strat Éclosia"
+  }
+}

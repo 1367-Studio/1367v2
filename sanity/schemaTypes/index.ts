@@ -40,6 +40,7 @@ import cookiesSection from './documents/cookiesSection'
 import legalSection from './objects/legalSection'
 import cookieItem from './objects/cookieItem'
 import landingPage from './documents/landingPage'
+import homeFrSection from './documents/homeFrSection'
 
 export const schemaTypes = [
   // documents
@@ -58,6 +59,7 @@ export const schemaTypes = [
   footer,
   header,
   heroSection,
+  homeFrSection,
   landingPage,
   letsBuildSection,
   post,

@@ -1,10 +1,12 @@
 ---
 interface Props {
+  lang?: "en" | "fr";
   title?: string;
   body?: string;
 }
 
 const {
+  lang = "en",
   title = "Turning uncertainty into exhilaration for everyday golfers.",
   body = "Golf instruction is a crowded market. Quick fixes, pricey gear, and pro lessons leave players overwhelmed, unsure where to turn.",
 } = Astro.props;
@@ -16,7 +18,7 @@ const {
   <div class="area-line h-[1px] bg-black"></div>
   <span
     class="area-client pt-6 font-[Geist] font-normal text-[24px] lg:text-[32px] leading-[1.2] tracking-[-0.01em] mb-6 lg:mb-0 lg:max-w-[76px]"
-    >Project overview</span
+    >{lang === "fr" ? "Le projet" : "Project overview"}</span
   >
   <h2
     class="area-title pt-6 font-[Geist] font-normal text-[32px] lg:text-[48px] leading-[1.2] tracking-[-0.01em] text-black mb-6 lg:mb-0"

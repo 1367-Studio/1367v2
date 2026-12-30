@@ -1,0 +1,229 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Statement from "@/components/Statement.astro";
+import FeaturedCase3 from "@/components/FeaturedCase3.astro";
+import LetsBuild from "@/components/LetsBuild.astro";
+import VideoProjectSection from "@/components/VideoProjectSection.astro";
+import Testimonials from "@/components/Testimonials.astro";
+import FocusAreas from "@/components/FocusAreas.astro";
+import BuildingWorldwide from "@/components/BuildingWorldwide.astro";
+import { client } from "@/lib/sanity";
+import { featuredCaseVideoByTag } from "@/lib/local-video";
+import { alternatesFor, filled, localizeHref, type Lang } from "@/lib/i18n";
+import { homeFr, type HomeFr } from "@/data/home-fr";
+import projectsFr from "@/data/projects-fr.json";
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = "en" } = Astro.props;
+const fr = lang === "fr";
+
+const [
+  hero,
+  statement,
+  _featuredCase,
+  _featuredCase2,
+  featuredCase3,
+  letsBuild,
+  projectSection,
+  ticker,
+  testimonialsSection,
+  focusAreas,
+  buildingWorldwide,
+  homeFrDoc,
+] = await Promise.all([
+  client.fetch(
+    `*[_type == "heroSection" && _id == "heroSection"][0]{ title, subtitle, description, ctaLabel, ctaHref, "videoUrl": video.asset->url }`,
+  ),
+  client.fetch(
+    `*[_type == "statementSection" && _id == "statementSection"][0]{ body }`,
+  ),
+  client.fetch(
+    `*[_type == "featuredCaseSection" && _id == "featuredCaseSection"][0]{ tag, title, description, ctaLabel, ctaHref, image, cardTitle, cardSubtitle, cardCta }`,
+  ),
+  client.fetch(
+    `*[_type == "featuredCase2Section" && _id == "featuredCase2Section"][0]{ tag, title, description, ctaLabel, ctaHref, panelTitle, items[]{ "iconSrc": icon.asset->url, "imageSrc": image.asset->url, title, subtitle } }`,
+  ),
+  client.fetch(
+    `*[_type == "featuredCase3Section" && _id == "featuredCase3Section"][0]{ cases[]{ tag, title, rightText, ctaLabel, ctaHref, "bgImage": bgImage.asset->url, "manImageDesktop": manImageDesktop.asset->url, "manImageMobile": manImageMobile.asset->url } }`,
+  ),
+  client.fetch(
+    `*[_type == "letsBuildSection" && _id == "letsBuildSection"][0]{ title, description, ctaLabel, ctaHref }`,
+  ),
+  client.fetch(
+    `*[_type == "projectSection" && _id == "projectSection"][0]{ title, subtitle, brandsLabel, brands[]{ name, "logoUrl": logo.asset->url, "alt": logo.alt } }`,
+  ),
+  client.fetch(
+    `*[_type == "tickerSection" && _id == "tickerSection"][0]{ items[]{ label } }`,
+  ),
+  client.fetch(
+    `*[_type == "testimonialsSection"][0]{ testimonials[]{ quote, author, quote_fr, author_fr, "avatarUrl": avatar.asset->url }, brandsLabel, brands[]{ name, "logoUrl": logo.asset->url, "alt": logo.alt } }`,
+  ),
+  client.fetch(
+    `*[_type == "focusAreasSection" && _id == "focusAreasSection"][0]{ label, items[]{ title, subItems, "imageUrl": image.asset->url } }`,
+  ),
+  client.fetch(
+    `*[_type == "buildingWorldwideSection" && _id == "buildingWorldwideSection"][0]{ title }`,
+  ),
+  fr
+    ? client.fetch(`*[_type == "homeFrSection" && _id == "homeFrSection"][0]`)
+    : null,
+]);
+
+// French copy, or null on the English page.
+const t: HomeFr | null = fr ? { ...homeFr, ...filled(homeFrDoc) } : null;
+
+// On the French page only quotes with French text are shown. A quote without one
+// stays off the page until `quote_fr` is filled in Sanity.
+const frenchQuotes = Object.values(projectsFr) as { testimonialQuote?: string; testimonialAuthor?: string }[];
+const testimonials = (testimonialsSection?.testimonials ?? []).flatMap((item: any) => {
+  if (!fr) return [item];
+  if (item.quote_fr) return [{ ...item, quote: item.quote_fr, author: item.author_fr ?? item.author }];
+  const company = ["Envol Culture", "ASR Temp", "Strat Éclosia"].find((name) => item.author?.includes(name));
+  const match = company && frenchQuotes.find((q) => q.testimonialAuthor?.includes(company));
+  return match ? [{ ...item, quote: match.testimonialQuote, author: match.testimonialAuthor }] : [];
+});
+
+const focusItems = t
+  ? t.focusItems.map((item, i) => ({ ...item, imageUrl: focusAreas?.items?.[i]?.imageUrl }))
+  : focusAreas?.items;
+
+const cases = (featuredCase3?.cases ?? []).map((c: any) => ({
+  ...c,
+  ...filled(t?.cases.find((x) => x.tag === c.tag)),
+}));
+
+// Watson diagnostic: trust logos (Santander, Darty…) must appear within the
+// first two scrolls, not below the service carousels. The orange "project"
+// screen right after the hero shows them — its own Sanity brands if set,
+// otherwise the same logos as the testimonials section.
+const withLogo = (list: any[] | null | undefined) =>
+  (list ?? []).filter((b: any) => b?.logoUrl);
+const trustBrands = withLogo(projectSection?.brands).length
+  ? withLogo(projectSection?.brands)
+  : withLogo(testimonialsSection?.brands);
+---
+
+<Layout
+  lang={lang}
+  alternates={alternatesFor("/")}
+  title={t?.seoTitle ?? "Next.js & Sanity Agency for SaaS Teams | 1367 Studio"}
+  description={t?.seoDescription ??
+    "Official Sanity agency partner. We rebuild websites, customer portals and SaaS platforms on Next.js and Sanity for founders and product teams in France, the UK and the US."}
+  image="/1367-studio-preview-2026.png"
+>
+  <VideoProjectSection
+    videoUrl="/hero-video.mp4"
+    heroTitle={t?.heroTitle ?? hero?.title?.replace(/\\n/g, "\n") ??
+      "Your product outgrew\nits website."}
+    heroSubtitle={t?.heroSubtitle ?? hero?.subtitle?.replace(/\\n/g, "\n") ??
+      "We rebuild it on Next.js & Sanity."}
+    heroDescription={t?.heroDescription ?? hero?.description ??
+      "Official Sanity partner for SaaS founders and product teams whose site no longer sells what they've built."}
+    heroCtaLabel={t?.ctaLabel ?? hero?.ctaLabel ?? "BOOK A CALL"}
+    heroCtaHref={hero?.ctaHref ?? "/contact"}
+    title={t?.projectTitle ?? projectSection?.title ??
+      "Every month on a stack that can't keep up costs you leads, speed and your team's time."}
+    subtitle={fr ? "" : (projectSection?.subtitle ?? "")}
+    brandsLabel={t?.brandsLabel ?? projectSection?.brandsLabel ??
+      testimonialsSection?.brandsLabel ??
+      "Trusted by:"}
+    brands={trustBrands}
+  />
+  {
+    /* <Hero
+    title={hero?.title ?? "Designing the future, one pixel at a time."}
+    subtitle={hero?.subtitle ?? ""}
+    description={hero?.description ?? "We build digital experiences that scale with your business."}
+    ctaLabel={hero?.ctaLabel ?? "BOOK A CALL"}
+    ctaHref={hero?.ctaHref ?? "/contact"}
+    videoUrl={hero?.videoUrl}
+  /> */
+  }
+  <Statement
+    body={t?.statement ?? statement?.body ??
+      "A site that still sells last year's product. A CMS your team avoids. Operations held together with spreadsheets. We fix that with Next.js, Sanity and custom software built to scale."}
+  />
+  <Testimonials
+    testimonials={testimonials}
+    brandsLabel={t?.brandsLabel ?? testimonialsSection?.brandsLabel ??
+      "Trusted by brands worldwide:"}
+    brands={testimonialsSection?.brands ?? []}
+  />
+  <FocusAreas
+    label={t?.focusLabel ?? focusAreas?.label ?? "Focus Areas"}
+    items={focusItems ?? [
+      {
+        title: "Sanity & Next.js",
+        subItems: ["Sanity migrations", "Sanity AI & agents", "Next.js frontends"],
+      },
+      {
+        title: "Web Platforms",
+        subItems: ["Marketing websites", "Customer portals", "eCommerce"],
+      },
+      {
+        title: "Software Products",
+        subItems: ["SaaS platforms", "Business tools", "Custom applications"],
+      },
+      {
+        title: "Enterprise Systems",
+        subItems: ["Internal tools", "Integrations", "Workflows"],
+      },
+      {
+        title: "Cloud Infrastructure",
+        subItems: [
+          "Architecture",
+          "Deployment pipelines",
+          "Platform reliability",
+        ],
+      },
+      {
+        title: "Mobile Applications",
+        subItems: ["Native apps", "Cross-platform", "Connected experiences"],
+      },
+    ]}
+  />
+  <BuildingWorldwide
+    title={t?.worldwideTitle.replace(/\\n/g, "\n") ?? buildingWorldwide?.title?.replace(/\\n/g, "\n") ??
+      "Building\nWorldwide"}
+  />
+  {
+    /* <FeaturedCase
+    tag={featuredCase?.tag}
+    title={featuredCase?.title ?? "Temporary Staffing Platform & Custom Website"}
+    description={featuredCase?.description ?? "We supported ADD Temp in the design and development of a complete digital platform dedicated to temporary workforce management. To create a centralized hub to efficiently manage applicants, job offers and client relations, while delivering a smooth and modern user experience."}
+    ctaLabel={featuredCase?.ctaLabel ?? "VIEW PROJECT"}
+    ctaHref={featuredCase?.ctaHref ?? "/contact"}
+    imageSrc={featuredCase?.image ? urlFor(featuredCase.image) : undefined}
+    cardTitle={featuredCase?.cardTitle ?? "Offre d'emploi Macon, VRD (H/F), Nimes (30)"}
+    cardSubtitle={featuredCase?.cardSubtitle ?? "Sous la responsabilité du chef de chantier, vous aurez pour mission : Sécurisation du chantier"}
+    cardCta={featuredCase?.cardCta ?? "Voir offre"}
+  /> */
+  }
+  {
+    /* <FeaturedCase2
+    tag={featuredCase2?.tag}
+    title={featuredCase2?.title ?? ""}
+    description={featuredCase2?.description}
+    ctaLabel={featuredCase2?.ctaLabel ?? "VIEW PROJECT"}
+    ctaHref={featuredCase2?.ctaHref ?? "/contact"}
+    panelTitle={featuredCase2?.panelTitle}
+    items={featuredCase2?.items ?? []}
+  /> */
+  }
+  <FeaturedCase3
+    cases={cases.map((c: any) => ({
+      ...c,
+      ctaHref: localizeHref(c.ctaHref, lang),
+      bgVideo: featuredCaseVideoByTag[c.tag],
+    }))}
+  />
+  <LetsBuild
+    title={t?.letsBuildTitle ?? letsBuild.title}
+    description={t?.letsBuildDescription ?? letsBuild.description}
+    ctaLabel={t?.ctaLabel ?? letsBuild.ctaLabel}
+    ctaHref={letsBuild?.ctaHref ?? "/contact"}
+  />
+</Layout>

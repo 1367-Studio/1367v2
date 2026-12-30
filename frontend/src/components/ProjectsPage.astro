@@ -1,0 +1,84 @@
+---
+import { client } from "@/lib/sanity";
+import { projectCoverVideoBySlug } from "@/lib/local-video";
+import FeaturedCase3 from "@/components/FeaturedCase3.astro";
+import { alternatesFor, frenchProject, type Lang } from "@/lib/i18n";
+import Layout from "@/layouts/Layout.astro";
+import ProjectsGrid from "@/components/ProjectsGrid.astro";
+import ProjectsOverview from "@/components/ProjectsOverview.astro";
+import ProjectsTabletPicture from "@/components/ProjectsTabletPicture.astro";
+import ProjectsTestimonial from "@/components/ProjectsTestimonial.astro";
+import ProjectsWhatWeDo from "@/components/ProjectsWhatWeDo.astro";
+import LetsBuild from "@/components/LetsBuild.astro";
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = "en" } = Astro.props;
+const fr = lang === "fr";
+
+const [page, featuredCase3] = await Promise.all([
+  client.fetch(`
+    *[_type == "projectsPageSection" && _id == "projectsPageSection"][0]{
+      title,
+      description,
+      "featuredProjects": featuredProjects[]->{
+        title,
+        excerpt,
+        ctaLabel,
+        fr,
+        "slug": slug.current,
+        "coverImageUrl": coverImage.asset->url,
+        "coverImageAlt": coverImage.alt
+      },
+    }
+  `),
+  client.fetch(`
+    *[_type == "featuredCase3Section" && _id == "featuredCase3Section"][0]{
+      cases[]{ tag, title, rightText, ctaLabel, ctaHref,
+        "bgImage": bgImage.asset->url,
+        "manImageDesktop": manImageDesktop.asset->url,
+        "manImageMobile": manImageMobile.asset->url
+      }
+    }
+  `),
+]);
+---
+
+<Layout
+  title={fr
+    ? "Projets Next.js et Sanity | 1367 Studio"
+    : "Next.js & Sanity Case Studies | 1367 Studio"}
+  description={fr
+    ? "Les projets de 1367 Studio : sites Next.js et Sanity, plateformes SaaS et outils métier, du premier échange à la mise en ligne."
+    : "Case studies from 1367 Studio: Next.js and Sanity websites, SaaS platforms and business tools, from first brief to launch."}
+  lang={lang}
+  alternates={alternatesFor("/projects")}
+  headerTheme="dark"
+>
+  <ProjectsGrid
+    lang={lang}
+    heading={fr ? "Des projets\nqui comptent" : page?.title}
+    subtitle={fr
+      ? "Du concept à la mise en ligne, nous créons des produits, des plateformes et des sites qui font avancer les organisations."
+      : page?.description}
+    projects={(page?.featuredProjects ?? [])
+      .filter(Boolean)
+      .map((p: any) => ({ ...p, copy: fr ? frenchProject(p.slug, p.fr) : null }))
+      .filter((p: any) => !fr || p.copy)
+      .map(({ copy, ...p }: any) => ({
+        ...p,
+        ...(copy && { title: copy.title ?? p.title, excerpt: copy.cardExcerpt, ctaLabel: "Voir le projet" }),
+        href: `${fr ? "/fr" : ""}/projects/${p.slug}`,
+        coverVideoUrl: projectCoverVideoBySlug[p.slug],
+      }))}
+  />
+  <LetsBuild
+    title={fr ? "Construisons votre projet ensemble." : "Let's build something great together."}
+    description={fr
+      ? "Nous créons des sites, des plateformes et des logiciels sur mesure pour les équipes qui veulent avancer."
+      : "We work with ambitious teams to create brands, websites, and software that help organizations move forward."}
+    ctaLabel={fr ? "Réserver un appel" : undefined}
+  />
+</Layout>

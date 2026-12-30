@@ -3,6 +3,19 @@ import { client } from "../lib/sanity";
 import { Menu, X } from "@lucide/astro";
 import PillGlass from "./PillGlass";
 import { AGENT_ENABLED } from "../lib/features";
+import { localizeHref, localizeLabel, type Lang } from "../lib/i18n";
+
+interface Props {
+  theme?: "light" | "dark";
+  lang?: Lang;
+}
+const { theme = "light", lang = "en" } = Astro.props;
+const fr = lang === "fr";
+const localize = (item: any) => ({
+  ...item,
+  label: localizeLabel(item.label ?? "", lang),
+  href: localizeHref(item.href, lang),
+});
 
 const header = await client.fetch(`
   *[_type == "header" && _id == "header"][0]{
@@ -37,7 +50,8 @@ const navItems = (header?.navigation ?? [])
     ...item,
     href: item?.href || HREF_FALLBACKS[item?.label?.toLowerCase()?.trim()],
   }))
-  .filter((item: any) => item.href);
+  .filter((item: any) => item.href)
+  .map(localize);
 
 const leftLinks = navItems.filter((item: any) => item.position === "left");
 const rightLinks = navItems.filter((item: any) => item.position === "right");
@@ -45,17 +59,14 @@ const rightLinks = navItems.filter((item: any) => item.position === "right");
 // Menu panel content. Falls back to the header nav (and no images) until the
 // dedicated menu fields are filled in inside Sanity Studio.
 const menuPrimary = (
-  header?.menuPrimary?.length ? header.menuPrimary : navItems
+  header?.menuPrimary?.length ? header.menuPrimary.map(localize) : navItems
 ).filter((item: any) => item?.label && item?.href);
-const menuSecondary = (header?.menuSecondary ?? []).filter(
+const menuSecondary = (header?.menuSecondary ?? []).map(localize).filter(
   (item: any) => item?.label && item?.href,
 );
-const menuImages = (header?.menuImages ?? []).filter((item: any) => item?.url);
-
-interface Props {
-  theme?: "light" | "dark";
-}
-const { theme = "light" } = Astro.props;
+const menuImages = (header?.menuImages ?? [])
+  .filter((item: any) => item?.url)
+  .map((item: any) => ({ ...item, href: localizeHref(item.href, lang) }));
 ---
 
 <header
@@ -81,7 +92,7 @@ const { theme = "light" } = Astro.props;
       }
     </nav>
 
-    <a href="/" class="pill-item shrink-0">
+    <a href={fr ? "/fr" : "/"} class="pill-item shrink-0">
       {
         logoUrl ? (
           <img
@@ -156,11 +167,11 @@ const { theme = "light" } = Astro.props;
     <div class="menu-bg"></div>
 
     <div class="menu-fade menu-topbar">
-      <span class="menu-eyebrow">Explore</span>
+      <span class="menu-eyebrow">{fr ? "Explorer" : "Explore"}</span>
       <button
         id="menu-close"
         type="button"
-        aria-label="Close menu"
+        aria-label={fr ? "Fermer le menu" : "Close menu"}
         class="menu-close cursor-pointer transition-opacity hover:opacity-60"
       >
         <X size={20} />
