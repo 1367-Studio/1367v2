@@ -1556,7 +1556,7 @@
     ],
     "local": {
       "title": "Based in France, connected to the Sanity team",
-      "body": "Our offices are in Paris and Marseille, and we work with US teams remotely. In September 2026 our founder joined the Sanity Pioneers workshop in New York, building agents and workflows alongside Sanity engineers.",
+      "body": "Our offices are in Paris and Marseille, and we work with US teams remotely. Our work for US teams includes website maintenance for Vistra. In September 2026 our founder joined the Sanity Pioneers workshop in New York, building agents and workflows alongside Sanity engineers.",
       "lines": [
         "Paris & Marseille, France",
         "hello@1367studio.com",
@@ -1591,6 +1591,12 @@
     },
     "faqTitle": "Questions from US teams",
     "faqs": [
+      {
+        "_key": "faq-us-clients",
+        "_type": "faqItem",
+        "q": "Do you already work with US teams?",
+        "a": "Yes. We have handled website maintenance for Vistra’s US team."
+      },
       {
         "_key": "us0020",
         "_type": "faqItem",

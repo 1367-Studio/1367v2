@@ -741,11 +741,12 @@ export const landingPages: Record<string, LandingPageData> = {
     cases: CASES_EN,
     local: {
       title: "Based in France, connected to the Sanity team",
-      body: "Our offices are in Paris and Marseille, and we work with US teams remotely. In September 2026 our founder joined the Sanity Pioneers workshop in New York, building agents and workflows alongside Sanity engineers.",
+      body: "Our offices are in Paris and Marseille, and we work with US teams remotely. Our work for US teams includes website maintenance for Vistra. In September 2026 our founder joined the Sanity Pioneers workshop in New York, building agents and workflows alongside Sanity engineers.",
       lines: ["Paris & Marseille, France", "hello@1367studio.com", "+33 7 63 85 83 88"],
     },
     faqTitle: "Questions from US teams",
     faqs: [
+      { q: "Do you already work with US teams?", a: "Yes. We have handled website maintenance for Vistra’s US team." },
       { q: "How do you handle the time difference?", a: "Paris is usually six hours ahead of New York and nine ahead of San Francisco. We hold calls in East Coast mornings and handle the rest in writing, with preview links. For West Coast teams, most of the work is asynchronous." },
       { q: "Do you have a US office?", a: "No. Our offices are in Paris and Marseille, France, and US projects run remotely." },
       { q: "What does being a Sanity Pioneer mean?", a: "Sanity Pioneers is a Sanity community program. Through it we try new features early and work on them directly with Sanity’s engineers. We’re also an official Sanity agency partner." },
