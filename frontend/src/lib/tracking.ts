@@ -23,6 +23,8 @@ export const GA4_ID = import.meta.env.PUBLIC_GA4_ID || 'G-PBHW30ZSTW';
 const CONSENT_KEY = 'cookie-consent-v2';
 const ATTRIBUTION_KEY = 'lead-attribution';
 const CONSENT_MAX_AGE = 1000 * 60 * 60 * 24 * 182; // ~6 months
+/** In seconds. 13 months, as the cookie policy states (Google's default is 2 years). */
+const GA4_COOKIE_MAX_AGE = 60 * 60 * 24 * 395;
 const ATTRIBUTION_MAX_AGE = 1000 * 60 * 60 * 24 * 90; // Google Ads click window
 
 export type Consent = 'granted' | 'denied';
@@ -147,7 +149,7 @@ function loadGoogleTag() {
   // GA4 sends the page_view for the page the visitor is on now; later pages
   // are sent by trackPageView() after each Barba transition (the stream's
   // "page changes based on browser history events" is off to avoid doubles).
-  window.gtag('config', GA4_ID);
+  window.gtag('config', GA4_ID, { cookie_expires: GA4_COOKIE_MAX_AGE });
   window.gtag('config', GOOGLE_ADS_ID);
 
   const s = document.createElement('script');
