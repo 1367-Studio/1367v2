@@ -1,10 +1,38 @@
 ---
 // Submitted by lib/animations/contact-form.ts via submitLead() → /api/contact
 // (email via Resend + a row in the leads Google Sheet).
+import type { Lang } from "@/lib/i18n";
+
 interface Props {
   submitLabel?: string;
+  lang?: Lang;
 }
-const { submitLabel = "Submit" } = Astro.props;
+const { submitLabel = "Submit", lang = "en" } = Astro.props;
+
+// Only visible labels are translated: field names and option values are what
+// /api/contact, the leads sheet and HubSpot receive, so they stay the same.
+const t =
+  lang === "fr"
+    ? {
+        name: "Nom",
+        company: "Entreprise",
+        website: "Site web (https://…)",
+        email: "E-mail professionnel",
+        source: "Comment nous avez-vous connus ?",
+        message: "Parlez-nous de votre projet",
+        referral: "Recommandation",
+        other: "Autre",
+      }
+    : {
+        name: "Name",
+        company: "Company Name",
+        website: "Company Website",
+        email: "Work Email",
+        source: "How did you hear about us?",
+        message: "Tell us about the project",
+        referral: "Referral",
+        other: "Other",
+      };
 ---
 
 <form
@@ -12,7 +40,11 @@ const { submitLabel = "Submit" } = Astro.props;
   class="flex w-full flex-col gap-4"
   method="POST"
   action="/api/contact"
+  data-lang={lang}
 >
+  <!-- Read by /api/contact on a no-JS post, to return to the right page. -->
+  <input type="hidden" name="page" value={lang === "fr" ? "/fr/contact" : "/contact"} />
+
   <!-- Honeypot: hidden from people, bots fill it and get silently dropped. -->
   <input
     type="text"
@@ -29,7 +61,7 @@ const { submitLabel = "Submit" } = Astro.props;
       <input
         type="text"
         name="name"
-        placeholder="Name"
+        placeholder={t.name}
         required
         class="h-[72px] w-full rounded-[8px] border border-[#CCCCCC] bg-transparent px-5 font-[Geist] text-[18px] leading-[1.2] tracking-[-0.01em] text-white placeholder:text-white outline-none transition-colors focus:border-white focus:shadow-[inset_0_-2px_0_0_#F43C00]"
       />
@@ -37,7 +69,7 @@ const { submitLabel = "Submit" } = Astro.props;
     <input
       type="text"
       name="company"
-      placeholder="Company Name"
+      placeholder={t.company}
       class="h-[72px] w-full rounded-[8px] border border-[#CCCCCC] bg-transparent px-5 font-[Geist] text-[18px] leading-[1.2] tracking-[-0.01em] text-white placeholder:text-white outline-none transition-colors focus:border-white"
     />
   </div>
@@ -47,13 +79,13 @@ const { submitLabel = "Submit" } = Astro.props;
     <input
       type="url"
       name="website"
-      placeholder="Company Website"
+      placeholder={t.website}
       class="h-[72px] w-full rounded-[8px] border border-[#CCCCCC] bg-transparent px-5 font-[Geist] text-[18px] leading-[1.2] tracking-[-0.01em] text-white placeholder:text-white outline-none transition-colors focus:border-white"
     />
     <input
       type="email"
       name="email"
-      placeholder="Work Email"
+      placeholder={t.email}
       required
       class="h-[72px] w-full rounded-[8px] border border-[#CCCCCC] bg-transparent px-5 font-[Geist] text-[18px] leading-[1.2] tracking-[-0.01em] text-white placeholder:text-white outline-none transition-colors focus:border-white"
     />
@@ -69,7 +101,7 @@ const { submitLabel = "Submit" } = Astro.props;
       aria-expanded="false"
       class="h-[72px] w-full rounded-[8px] border border-[#CCCCCC] bg-transparent px-5 text-left font-[Geist] text-[18px] leading-[1.2] tracking-[-0.01em] text-white outline-none transition-colors data-[open]:border-white"
     >
-      How did you hear about us?
+      {t.source}
     </button>
     <svg
       class="pointer-events-none absolute right-5 top-1/2 -translate-y-1/2 transition-transform duration-200"
@@ -84,15 +116,15 @@ const { submitLabel = "Submit" } = Astro.props;
     <ul
       id="source-list"
       role="listbox"
-      aria-label="How did you hear about us?"
+      aria-label={t.source}
       class="absolute left-0 right-0 top-[calc(100%+4px)] z-10 hidden overflow-hidden rounded-[8px] border border-white/20 bg-[#d43500]"
     >
       {[
-        { value: "referral", label: "Referral" },
+        { value: "referral", label: t.referral },
         { value: "linkedin", label: "LinkedIn" },
         { value: "instagram", label: "Instagram" },
         { value: "google", label: "Google" },
-        { value: "other", label: "Other" },
+        { value: "other", label: t.other },
       ].map((opt) => (
         <li
           role="option"
@@ -109,7 +141,7 @@ const { submitLabel = "Submit" } = Astro.props;
   <!-- Row 4: Message -->
   <textarea
     name="message"
-    placeholder="Tell us about the project"
+    placeholder={t.message}
     required
     class="h-[168px] w-full resize-none rounded-[8px] border border-[#CCCCCC] bg-transparent px-5 py-5 font-[Geist] text-[18px] leading-[1.2] tracking-[-0.01em] text-white placeholder:text-white outline-none transition-colors focus:border-white"
   ></textarea>

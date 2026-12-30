@@ -126,7 +126,7 @@ const pad = "px-6 py-20 lg:px-12 lg:py-28";
         {page.lead}
       </p>
       <a
-        href="/contact"
+        href={localizeHref("/contact", page.lang)}
         class="inline-flex h-[48px] w-fit shrink-0 items-center justify-center rounded-[8px] bg-primary px-[40px] font-[Geist_Mono] text-[12px] font-semibold uppercase leading-[1.12] tracking-[-0.01em] text-white transition-opacity hover:opacity-90"
       >
         {page.ctaLabel}
@@ -317,7 +317,7 @@ const pad = "px-6 py-20 lg:px-12 lg:py-28";
     title={page.closing.title}
     description={page.closing.description}
     ctaLabel={page.closing.ctaLabel}
-    ctaHref="/contact"
+    ctaHref={localizeHref("/contact", page.lang)}
   />
 </Layout>
 
