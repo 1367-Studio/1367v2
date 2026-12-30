@@ -105,10 +105,12 @@ const brandsWithDims = brands.map((brand) => ({
           )
         }
         {
+          /* Phones get this button in the menu drawer instead (Header.astro):
+             here the cookie banner would cover it. */
           heroCtaLabel && (
             <a
               href={heroCtaHref}
-              class="inline-flex h-[48px] shrink-0 items-center justify-center rounded-[8px] bg-primary px-[40px] font-[Geist_Mono] text-[12px] font-semibold uppercase leading-[1.12] tracking-[-0.01em] text-white transition-opacity hover:opacity-90"
+              class="hidden md:inline-flex h-[48px] shrink-0 items-center justify-center rounded-[8px] bg-primary px-[40px] font-[Geist_Mono] text-[12px] font-semibold uppercase leading-[1.12] tracking-[-0.01em] text-white transition-opacity hover:opacity-90"
             >
               {heroCtaLabel}
             </a>

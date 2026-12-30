@@ -4,6 +4,7 @@ import { Menu, X } from "@lucide/astro";
 import PillGlass from "./PillGlass";
 import { AGENT_ENABLED } from "../lib/features";
 import { localizeHref, localizeLabel, type Lang } from "../lib/i18n";
+import { homeFr } from "../data/home-fr";
 
 interface Props {
   theme?: "light" | "dark";
@@ -27,7 +28,9 @@ const header = await client.fetch(`
       href,
       "url": image.asset->url,
       "alt": image.alt
-    }
+    },
+    "cta": *[_type == "heroSection" && _id == "heroSection"][0]{ ctaLabel, ctaHref },
+    "ctaLabelFr": *[_type == "homeFrSection" && _id == "homeFrSection"][0].ctaLabel
   }
 `);
 
@@ -67,6 +70,14 @@ const menuSecondary = (header?.menuSecondary ?? []).map(localize).filter(
 const menuImages = (header?.menuImages ?? [])
   .filter((item: any) => item?.url)
   .map((item: any) => ({ ...item, href: localizeHref(item.href, lang) }));
+
+// The home hero's call to action. Phones show it here instead of in the hero.
+const menuCta = {
+  label: fr
+    ? header?.ctaLabelFr || homeFr.ctaLabel
+    : header?.cta?.ctaLabel || "Book a call",
+  href: localizeHref(header?.cta?.ctaHref || "/contact", lang),
+};
 ---
 
 <header
@@ -196,6 +207,8 @@ const menuImages = (header?.menuImages ?? [])
         ))
       }
     </nav>
+
+    <a href={menuCta.href} class="menu-fade menu-cta">{menuCta.label}</a>
 
     {
       menuSecondary.length > 0 && (
@@ -476,6 +489,11 @@ const menuImages = (header?.menuImages ?? [])
     }
   }
 
+  /* Phones only — larger screens keep this button in the hero. */
+  .menu-cta {
+    display: none;
+  }
+
   .menu-secondary {
     display: flex;
     flex-direction: column;
@@ -521,7 +539,9 @@ const menuImages = (header?.menuImages ?? [])
      A different frame, not a squeezed version of the desktop one: the panel
      goes full-screen, the X sits alone at the top with EXPLORE dropped well
      below it, and the thumbnail row runs off the right edge as a scroller.
-     Offsets measured off the mobile mockup at a 390px viewport. */
+     Offsets started from the mobile mockup at a 390px viewport, then tightened
+     to fit the call to action; they scale with the height so that it stays
+     above the cookie banner on shorter phones. */
   @media (max-width: 767px) {
     #menu-panel {
       top: 0;
@@ -532,7 +552,7 @@ const menuImages = (header?.menuImages ?? [])
       height: 100dvh;
       max-height: none;
       padding: 0 8px 8px;
-      overflow: hidden;
+      overflow: hidden auto;
     }
 
     .menu-bg {
@@ -543,7 +563,7 @@ const menuImages = (header?.menuImages ?? [])
     /* The X breaks out of the topbar and pins to the panel's top-right. */
     .menu-topbar {
       position: static;
-      padding-top: 141px;
+      padding-top: clamp(56px, 11.5dvh, 97px);
     }
     .menu-close {
       top: 24px;
@@ -551,18 +571,39 @@ const menuImages = (header?.menuImages ?? [])
     }
 
     .menu-primary {
-      padding-top: 63px;
-      gap: 44px;
+      padding-top: clamp(28px, 6.7dvh, 63px);
+      gap: clamp(16px, 3.8dvh, 32px);
+    }
+
+    .menu-cta {
+      display: inline-flex;
+      flex-shrink: 0;
+      align-self: center;
+      align-items: center;
+      justify-content: center;
+      height: 48px;
+      margin-top: clamp(20px, 3.3dvh, 28px);
+      padding: 0 40px;
+      border-radius: 8px;
+      background: var(--color-primary);
+      font-family: "Geist Mono", monospace;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.12;
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
+      color: #ffffff;
     }
 
     .menu-secondary {
-      padding-top: 59px;
+      padding-top: clamp(28px, 5dvh, 42px);
       gap: 18px;
     }
 
     /* Fixed-width squares that overrun the viewport, so the third peeks off
        the right edge and the row scrolls. */
     .menu-images {
+      flex-shrink: 0;
       margin-top: auto;
       grid-template-columns: none;
       grid-auto-flow: column;
