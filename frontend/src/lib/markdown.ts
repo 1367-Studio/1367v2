@@ -203,7 +203,7 @@ async function contact() {
     '> Tell us about your project. We reply to every message.',
     d?.email && `- **Email:** ${d.email}`,
     d?.offices?.length &&
-      `## Offices\n\n` +
+      `## Locations\n\n` +
         d.offices
           .map((o: any) =>
             [
