@@ -1,7 +1,8 @@
 /**
- * Analytics (GA4) + ad tracking (Google Ads) + lead submission, consent-first.
+ * Analytics (GA4) + ad tracking (Google Ads) + HubSpot + lead submission,
+ * consent-first.
  *
- * - Nothing from Google loads until the visitor accepts the cookie banner
+ * - Nothing from Google or HubSpot loads until the visitor accepts the cookie banner
  *   (CNIL: refusing must be as easy as accepting, and no ad cookies before
  *   consent). The choice is remembered for 6 months.
  * - Attribution (gclid, UTMs, landing page, referrer) is read from the first
@@ -9,9 +10,11 @@
  *   across page transitions, so it is still there when they reach /contact. It
  *   is only written to localStorage if they accepted cookies.
  * - `submitLead()` is the single entry point for every form that creates a
- *   lead: it attaches attribution, posts to /api/contact (email + Google
- *   Sheet) and, on success, fires the Google Ads conversion if consent allows.
+ *   lead: it attaches attribution, posts to /api/contact (email, Google
+ *   Sheet, HubSpot) and, on success, fires the Google Ads conversion if consent allows.
  */
+
+import { disableHubSpot, enableHubSpot, trackHubSpotPageView } from '@/lib/hubspot';
 
 export const GOOGLE_ADS_ID = import.meta.env.PUBLIC_GOOGLE_ADS_ID || 'AW-16498528700';
 export const GOOGLE_ADS_LEAD_LABEL =
@@ -19,8 +22,8 @@ export const GOOGLE_ADS_LEAD_LABEL =
 /** GA4 property "www.1367studio.com" (account "Compte Google Ads"). */
 export const GA4_ID = import.meta.env.PUBLIC_GA4_ID || 'G-PBHW30ZSTW';
 
-// v2: GA4 added to the banner, so earlier (Ads-only) choices are asked again.
-const CONSENT_KEY = 'cookie-consent-v2';
+// v3: HubSpot added to the banner, so earlier (Google-only) choices are asked again.
+const CONSENT_KEY = 'cookie-consent-v3';
 const ATTRIBUTION_KEY = 'lead-attribution';
 const CONSENT_MAX_AGE = 1000 * 60 * 60 * 24 * 182; // ~6 months
 const ATTRIBUTION_MAX_AGE = 1000 * 60 * 60 * 24 * 90; // Google Ads click window
@@ -108,10 +111,12 @@ export function setConsent(value: Consent) {
   write(CONSENT_KEY, value);
   if (value === 'granted') {
     loadGoogleTag();
+    enableHubSpot();
     if (attribution) write(ATTRIBUTION_KEY, attribution);
   } else {
     remove(ATTRIBUTION_KEY);
     window.gtag?.('consent', 'update', deniedState());
+    disableHubSpot();
   }
 }
 
@@ -157,11 +162,13 @@ function loadGoogleTag() {
 }
 
 /**
- * GA4 page view for a client-side (Barba) navigation. Barba has already
+ * GA4 + HubSpot page view for a client-side (Barba) navigation. Barba has already
  * updated the URL and document.title when its afterEnter hook runs.
  */
 export function trackPageView() {
-  if (getConsent() !== 'granted' || !window.gtag) return;
+  if (getConsent() !== 'granted') return;
+  trackHubSpotPageView();
+  if (!window.gtag) return;
   window.gtag('event', 'page_view', {
     send_to: GA4_ID,
     page_location: window.location.href,
@@ -231,7 +238,10 @@ export function initTracking() {
   if (booted) return;
   booted = true;
   captureAttribution();
-  if (getConsent() === 'granted') loadGoogleTag();
+  if (getConsent() === 'granted') {
+    loadGoogleTag();
+    enableHubSpot();
+  }
 }
 
 // ---------------------------------------------------------------------------

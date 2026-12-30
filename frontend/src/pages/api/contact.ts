@@ -1,5 +1,6 @@
 import type { APIRoute } from "astro";
 import { Resend } from "resend";
+import { HUBSPOT_PORTAL_ID } from "@/lib/hubspot";
 
 export const prerender = false;
 
@@ -40,11 +41,11 @@ interface Payload {
 const clip = (v: unknown, max = 500) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 
 /**
- * One lead, two destinations: an email (Resend) and a row in the leads Google
- * Sheet (Apps Script web app). The visitor gets a success as long as at least
- * one of them worked, so a Sheet outage never loses a lead.
+ * One lead, three destinations: an email (Resend), a row in the leads Google
+ * Sheet (Apps Script web app) and a HubSpot form submission. The visitor gets a
+ * success as long as at least one of them worked, so an outage never loses a lead.
  */
-export const POST: APIRoute = async ({ request, redirect }) => {
+export const POST: APIRoute = async ({ request, redirect, cookies }) => {
   let payload: Payload;
 
   // Plain HTML form post: the JS handler wasn't attached yet (e.g. submitted
@@ -93,12 +94,24 @@ export const POST: APIRoute = async ({ request, redirect }) => {
     ...attribution,
   };
 
-  const [mail, sheet] = await Promise.allSettled([sendEmail(lead), appendToSheet(lead)]);
+  // HubSpot's visitor cookie links the lead to the pages they viewed. Only
+  // passed on if they accepted cookies, and only if well-formed: HubSpot
+  // rejects the whole submission over a bad one.
+  const hutk = cookies.get("hubspotutk")?.value ?? "";
+  const visitorToken = lead.consent === "granted" && /^[0-9a-f]{32}$/i.test(hutk) ? hutk : undefined;
+
+  const [mail, sheet, hubspot] = await Promise.allSettled([
+    sendEmail(lead),
+    appendToSheet(lead),
+    submitToHubSpot(lead, new URL(request.url).origin, visitorToken),
+  ]);
 
   if (mail.status === "rejected") console.error("Lead email failed:", mail.reason);
   if (sheet.status === "rejected") console.error("Lead sheet append failed:", sheet.reason);
 
-  if (mail.status === "rejected" && sheet.status === "rejected") {
+  if (hubspot.status === "rejected") console.error("Lead HubSpot submission failed:", hubspot.reason);
+
+  if ([mail, sheet, hubspot].every((r) => r.status === "rejected")) {
     return respond({ error: "Failed to send message" }, 502);
   }
 
@@ -165,6 +178,55 @@ async function appendToSheet(lead: Lead) {
   if (!res.ok || !text.includes('"ok":true')) {
     throw new Error(`Sheet webhook ${res.status}: ${text.slice(0, 200)}`);
   }
+}
+
+/**
+ * Submits to the HubSpot form, which creates or updates the contact. HubSpot
+ * can reject fields the form doesn't have, so only standard contact properties
+ * are sent and the rest goes at the end of the message.
+ */
+async function submitToHubSpot(lead: Lead, origin: string, hutk?: string) {
+  const guid = import.meta.env.HUBSPOT_FORM_GUID;
+  if (!guid) throw new Error("HUBSPOT_FORM_GUID is not set");
+
+  const [firstname, ...rest] = lead.name.split(/\s+/);
+  const extra = [
+    lead.source && `Heard about us: ${lead.source}`,
+    lead.gclid && "Came from: Google Ads click",
+    lead.utm_source &&
+      `UTM: ${[lead.utm_source, lead.utm_medium, lead.utm_campaign].filter(Boolean).join(" / ")}`,
+    lead.landing_page && `Landing page: ${lead.landing_page}`,
+  ].filter(Boolean);
+
+  const values: Record<string, string> = {
+    email: lead.email,
+    firstname,
+    lastname: rest.join(" "),
+    company: lead.company,
+    website: lead.website,
+    message: extra.length ? `${lead.message}\n\n—\n${extra.join("\n")}` : lead.message,
+  };
+
+  const res = await fetch(
+    `https://api-eu1.hsforms.com/submissions/v3/integration/submit/${HUBSPOT_PORTAL_ID}/${guid}`,
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        fields: Object.entries(values)
+          .filter(([, value]) => value)
+          .map(([name, value]) => ({ objectTypeId: "0-1", name, value })),
+        context: {
+          ...(hutk && { hutk }),
+          pageUri: new URL(lead.page || "/contact", origin).href,
+          pageName: "Contact form",
+        },
+      }),
+      signal: AbortSignal.timeout(8000),
+    },
+  );
+
+  if (!res.ok) throw new Error(`HubSpot ${res.status}: ${(await res.text()).slice(0, 300)}`);
 }
 
 function json(body: unknown, status: number): Response {
