@@ -79,12 +79,10 @@ const jsonLd = {
       logo: new URL("/favicon.png", siteOrigin).href,
       image: ogImage,
       description: DEFAULT_DESCRIPTION,
-      // Real office data (matches the footer / contact page).
+      // The Marseille street address is private: city only, on purpose.
       address: {
         "@type": "PostalAddress",
-        streetAddress: "11 rue Étienne Henry Gouin",
         addressLocality: "Marseille",
-        postalCode: "13011",
         addressRegion: "Provence-Alpes-Côte d'Azur",
         addressCountry: "FR",
       },
@@ -95,7 +93,6 @@ const jsonLd = {
           address: {
             "@type": "PostalAddress",
             addressLocality: "Marseille",
-            postalCode: "13011",
             addressCountry: "FR",
           },
         },

@@ -184,7 +184,7 @@ export const landingPages: Record<string, LandingPageData> = {
     local: {
       title: "Une agence Sanity en France",
       body: "Nous travaillons depuis Marseille et Paris, en français ou en anglais, avec des équipes partout en France et à l’étranger. Les ateliers peuvent se faire sur place.",
-      lines: ["11 rue Étienne Henry Gouin, 13011 Marseille", "Paris 2e", "hello@1367studio.com · +33 7 63 85 83 88"],
+      lines: ["Marseille", "Paris 2e", "hello@1367studio.com · +33 7 63 85 83 88"],
     },
     faqTitle: "Questions fréquentes",
     faqs: [
@@ -274,8 +274,8 @@ export const landingPages: Record<string, LandingPageData> = {
     quote: QUOTE_FR,
     local: {
       title: "Une équipe à Marseille",
-      body: "Notre bureau est au 11 rue Étienne Henry Gouin, dans le 11e arrondissement. Nous accompagnons des entreprises à Marseille, Aix-en-Provence et dans toute la région, ainsi qu’à Paris.",
-      lines: ["11 rue Étienne Henry Gouin, 13011 Marseille", "hello@1367studio.com", "+33 7 63 85 83 88"],
+      body: "Nous sommes basés à Marseille. Nous accompagnons des entreprises à Marseille, Aix-en-Provence et dans toute la région, ainsi qu’à Paris.",
+      lines: ["Marseille", "hello@1367studio.com", "+33 7 63 85 83 88"],
     },
     faqTitle: "Questions fréquentes",
     faqs: [
@@ -293,7 +293,7 @@ export const landingPages: Record<string, LandingPageData> = {
       },
       {
         q: "Peut-on se rencontrer ?",
-        a: "Oui, à notre bureau du 11e arrondissement ou dans vos locaux à Marseille et alentour. Nous travaillons aussi entièrement à distance si vous préférez.",
+        a: "Oui, à Marseille et alentour, par exemple dans vos locaux. Nous travaillons aussi entièrement à distance si vous préférez.",
       },
       {
         q: "Gérez-vous le référencement ?",
