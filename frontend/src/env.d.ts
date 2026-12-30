@@ -16,9 +16,8 @@ interface ImportMetaEnv {
   readonly PUBLIC_GOOGLE_ADS_ID?: string;
   readonly PUBLIC_GOOGLE_ADS_LEAD_LABEL?: string;
   readonly PUBLIC_GA4_ID?: string;
-  /** Optional override; the default lives in src/lib/hubspot.ts. */
+  /** Optional overrides; defaults live in src/lib/hubspot.ts. */
   readonly PUBLIC_HUBSPOT_PORTAL_ID?: string;
-  /** GUID of the HubSpot form that receives contact form leads. */
   readonly HUBSPOT_FORM_GUID?: string;
 }
 

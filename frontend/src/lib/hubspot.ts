@@ -9,6 +9,8 @@
 
 /** HubSpot account "1367 studio", hosted in the EU data centre. */
 export const HUBSPOT_PORTAL_ID = import.meta.env.PUBLIC_HUBSPOT_PORTAL_ID || '150087573';
+/** Form "1367studio.com contact form", which receives the contact form leads. */
+export const HUBSPOT_FORM_GUID = '60000902-2d72-43a6-b310-6550c26d316b';
 const HUBSPOT_SCRIPT = `https://js-eu1.hs-scripts.com/${HUBSPOT_PORTAL_ID}.js`;
 
 interface HubSpotConversations {
