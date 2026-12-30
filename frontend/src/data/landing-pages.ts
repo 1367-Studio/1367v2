@@ -184,7 +184,7 @@ export const landingPages: Record<string, LandingPageData> = {
     local: {
       title: "Une agence Sanity en France",
       body: "Nous travaillons depuis Marseille et Paris, en français ou en anglais, avec des équipes partout en France et à l’étranger. Les ateliers peuvent se faire sur place.",
-      lines: ["11 rue Étienne Henry Gouin, 13011 Marseille", "Paris 2e", "hello@1367studio.com · +33 7 63 85 83 88"],
+      lines: ["Marseille", "Paris 2e", "hello@1367studio.com · +33 7 63 85 83 88"],
     },
     faqTitle: "Questions fréquentes",
     faqs: [
@@ -274,8 +274,8 @@ export const landingPages: Record<string, LandingPageData> = {
     quote: QUOTE_FR,
     local: {
       title: "Une équipe à Marseille",
-      body: "Notre bureau est au 11 rue Étienne Henry Gouin, dans le 11e arrondissement. Nous accompagnons des entreprises à Marseille, Aix-en-Provence et dans toute la région, ainsi qu’à Paris.",
-      lines: ["11 rue Étienne Henry Gouin, 13011 Marseille", "hello@1367studio.com", "+33 7 63 85 83 88"],
+      body: "Nous sommes basés à Marseille. Nous accompagnons des entreprises à Marseille, Aix-en-Provence et dans toute la région, ainsi qu’à Paris.",
+      lines: ["Marseille", "hello@1367studio.com", "+33 7 63 85 83 88"],
     },
     faqTitle: "Questions fréquentes",
     faqs: [
@@ -293,7 +293,7 @@ export const landingPages: Record<string, LandingPageData> = {
       },
       {
         q: "Peut-on se rencontrer ?",
-        a: "Oui, à notre bureau du 11e arrondissement ou dans vos locaux à Marseille et alentour. Nous travaillons aussi entièrement à distance si vous préférez.",
+        a: "Oui, à Marseille et alentour, par exemple dans vos locaux. Nous travaillons aussi entièrement à distance si vous préférez.",
       },
       {
         q: "Gérez-vous le référencement ?",
@@ -741,11 +741,12 @@ export const landingPages: Record<string, LandingPageData> = {
     cases: CASES_EN,
     local: {
       title: "Based in France, connected to the Sanity team",
-      body: "Our offices are in Paris and Marseille, and we work with US teams remotely. In September 2026 our founder joined the Sanity Pioneers workshop in New York, building agents and workflows alongside Sanity engineers.",
+      body: "Our offices are in Paris and Marseille, and we work with US teams remotely. Our work for US teams includes website maintenance for Vistra. In September 2026 our founder joined the Sanity Pioneers workshop in New York, building agents and workflows alongside Sanity engineers.",
       lines: ["Paris & Marseille, France", "hello@1367studio.com", "+33 7 63 85 83 88"],
     },
     faqTitle: "Questions from US teams",
     faqs: [
+      { q: "Do you already work with US teams?", a: "Yes. We have handled website maintenance for Vistra’s US team." },
       { q: "How do you handle the time difference?", a: "Paris is usually six hours ahead of New York and nine ahead of San Francisco. We hold calls in East Coast mornings and handle the rest in writing, with preview links. For West Coast teams, most of the work is asynchronous." },
       { q: "Do you have a US office?", a: "No. Our offices are in Paris and Marseille, France, and US projects run remotely." },
       { q: "What does being a Sanity Pioneer mean?", a: "Sanity Pioneers is a Sanity community program. Through it we try new features early and work on them directly with Sanity’s engineers. We’re also an official Sanity agency partner." },
