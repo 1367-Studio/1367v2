@@ -1,6 +1,6 @@
 import type { APIRoute } from "astro";
 import { Resend } from "resend";
-import { HUBSPOT_PORTAL_ID } from "@/lib/hubspot";
+import { HUBSPOT_FORM_GUID, HUBSPOT_PORTAL_ID } from "@/lib/hubspot";
 
 export const prerender = false;
 
@@ -186,8 +186,7 @@ async function appendToSheet(lead: Lead) {
  * are sent and the rest goes at the end of the message.
  */
 async function submitToHubSpot(lead: Lead, origin: string, hutk?: string) {
-  const guid = import.meta.env.HUBSPOT_FORM_GUID;
-  if (!guid) throw new Error("HUBSPOT_FORM_GUID is not set");
+  const guid = import.meta.env.HUBSPOT_FORM_GUID || HUBSPOT_FORM_GUID;
 
   const [firstname, ...rest] = lead.name.split(/\s+/);
   const extra = [
