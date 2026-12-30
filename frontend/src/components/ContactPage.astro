@@ -1,6 +1,7 @@
 ---
 /** Contact page, shared by /contact and /fr/contact. */
 import Layout from "@/layouts/Layout.astro";
+import LanguageSwitcher from "@/components/LanguageSwitcher.astro";
 import ContactForm from "@/components/ContactForm.astro";
 import { client } from "@/lib/sanity";
 import { alternatesFor, localizeLabel, type Lang } from "@/lib/i18n";
@@ -106,14 +107,7 @@ const seo = fr
           </div>
 
           <!-- The footer, which holds the language link on other pages, is hidden here. -->
-          <a
-            href={fr ? "/contact" : "/fr/contact"}
-            hreflang={fr ? "en" : "fr"}
-            lang={fr ? "en" : "fr"}
-            class="w-fit font-[Geist] text-[14px] font-normal leading-[1.2] tracking-[-0.01em] text-white underline underline-offset-4 transition-opacity hover:opacity-80"
-          >
-            {fr ? "English" : "Français"}
-          </a>
+          <LanguageSwitcher lang={fr ? "fr" : "en"} otherHref={fr ? "/contact" : "/fr/contact"} />
         </div>
       </div>
 
