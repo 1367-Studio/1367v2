@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { defineConfig } from 'astro/config';
 import { loadEnv } from 'vite';
 import vercel from '@astrojs/vercel';
@@ -6,6 +7,7 @@ import react from '@astrojs/react';
 import tailwindcss from '@tailwindcss/vite';
 
 const SITE = 'https://www.1367studio.com';
+const projectsFr = JSON.parse(readFileSync(new URL('./src/data/projects-fr.json', import.meta.url), 'utf8'));
 
 // The site is SSR, so @astrojs/sitemap only sees routes without params.
 // Case studies (/projects/[slug]) and posts (/blog/[slug]) come from Sanity:
@@ -17,7 +19,7 @@ async function sanityPages() {
   const dataset = env.PUBLIC_SANITY_DATASET ?? process.env.PUBLIC_SANITY_DATASET;
   if (!projectId || !dataset) return [];
   const query = encodeURIComponent(
-    `{"projects": *[_type == "project" && defined(slug.current)].slug.current, "posts": *[_type == "post" && defined(slug.current)].slug.current}`,
+    `{"projects": *[_type == "project" && defined(slug.current)].slug.current, "frProjects": *[_type == "project" && defined(slug.current) && defined(fr.excerpt) && defined(fr.overviewBody)].slug.current, "posts": *[_type == "post" && defined(slug.current)].slug.current}`,
   );
   try {
     const res = await fetch(
@@ -28,6 +30,7 @@ async function sanityPages() {
     const { result } = await res.json();
     return [
       ...(result?.projects ?? []).map((s) => `${SITE}/projects/${s}`),
+      ...(result?.projects ?? []).filter((s) => projectsFr[s] || result.frProjects?.includes(s)).map((s) => `${SITE}/fr/projects/${s}`),
       ...(result?.posts ?? []).map((s) => `${SITE}/blog/${s}`),
     ];
   } catch {

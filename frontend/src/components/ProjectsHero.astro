@@ -30,7 +30,7 @@ const hasDetails = service || year || industry;
   </h1>
   {
     hasDetails && (
-      <div class="area-details flex justify-between lg:pt-12 font-[Geist_Mono] font-normal text-[12px] leading-[1.2] tracking-[-0.01em] uppercase text-white">
+      <div class="area-details flex justify-between gap-4 lg:pt-12 font-[Geist_Mono] font-normal text-[12px] leading-[1.2] tracking-[-0.01em] uppercase text-white">
         {service && <span>{service}</span>}
         {year && <span>{year}</span>}
         {industry && <span>{industry}</span>}

@@ -1,10 +1,12 @@
 ---
 interface Props {
+  lang?: "en" | "fr";
   title?: string;
   body?: string;
 }
 
 const {
+  lang = "en",
   title = "Turning uncertainty into exhilaration for everyday golfers.",
   body = "",
 } = Astro.props;
@@ -17,7 +19,7 @@ const {
     <h2
       class="font-geist font-normal text-[24px] md:text-[28px] lg:text-[32px] leading-[1.2] tracking-[-0.01em] text-center"
     >
-      What we did
+      {lang === "fr" ? "Notre travail" : "What we did"}
     </h2>
     <p
       class="pt-5 pb-6 md:pt-6 md:pb-7 lg:pt-7 lg:pb-8 font-geist font-normal text-[32px] md:text-[40px] lg:text-[48px] leading-[1.2] tracking-[-0.01em] text-center"

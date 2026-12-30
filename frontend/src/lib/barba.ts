@@ -84,6 +84,10 @@ function springGrow(el: HTMLElement, onDone: () => void) {
   gsap.ticker.add(tick)
 }
 
+function isFrench(pathname: string): boolean {
+  return /^\/fr(\/|$)/.test(pathname)
+}
+
 export function initBarba(): void {
   // True hard load — no navigation happened yet.
   initPage()
@@ -97,6 +101,10 @@ export function initBarba(): void {
     // raise it well clear of that (production serves pre-built pages, so
     // this only ever matters as a ceiling for a genuinely broken request).
     timeout: 15000,
+    // The header, <html lang> and consent banner live outside the swapped
+    // container, so switching language needs a full page load.
+    prevent: ({ href }: { href: string }) =>
+      isFrench(new URL(href, window.location.href).pathname) !== isFrench(window.location.pathname),
     transitions: [
       {
         name: 'reveal-grow',

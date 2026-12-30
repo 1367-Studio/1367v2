@@ -1,0 +1,13 @@
+---
+import ProjectPage from "@/components/ProjectPage.astro";
+import { getProject } from "@/lib/projects";
+
+const { slug } = Astro.params;
+const data = await getProject(slug, "fr");
+
+if (!slug || !data) {
+  return Astro.rewrite("/404");
+}
+---
+
+<ProjectPage slug={slug} data={data} lang="fr" />

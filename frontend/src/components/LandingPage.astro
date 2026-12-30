@@ -9,6 +9,7 @@ import LetsBuild from "@/components/LetsBuild.astro";
 import { client } from "@/lib/sanity";
 import { getLogoDimensions } from "@/lib/logo-metrics";
 import { ArrowUpRight, Plus } from "@phosphor-icons/react";
+import { localizeHref } from "@/lib/i18n";
 import type { LandingPageData } from "@/data/landing-pages";
 
 interface Props {
@@ -80,7 +81,7 @@ const jsonLd = [
   {
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: t.home, item: SITE },
+      { "@type": "ListItem", position: 1, name: t.home, item: fr ? `${SITE}/fr` : SITE },
       { "@type": "ListItem", position: 2, name: page.breadcrumb, item: url },
     ],
   },
@@ -104,7 +105,7 @@ const pad = "px-6 py-20 lg:px-12 lg:py-28";
   <!-- Hero -->
   <section class="bg-black px-6 pb-16 pt-[140px] text-white lg:px-12 lg:pb-24 lg:pt-[180px]">
     <nav aria-label="Breadcrumb" class={`${label} mb-10 text-white/50`}>
-      <a href="/" class="hover:text-white">{t.home}</a>
+      <a href={fr ? "/fr" : "/"} class="hover:text-white">{t.home}</a>
       <span class="mx-2">/</span>
       <span aria-current="page">{page.breadcrumb}</span>
     </nav>
@@ -217,7 +218,7 @@ const pad = "px-6 py-20 lg:px-12 lg:py-28";
       {
         page.cases.map((c) => (
           <a
-            href={c.href}
+            href={localizeHref(c.href, page.lang)}
             class="group flex min-h-[240px] flex-col justify-between rounded-[12px] border border-white/15 p-8 transition-colors hover:border-white/40"
           >
             <div>
@@ -295,7 +296,7 @@ const pad = "px-6 py-20 lg:px-12 lg:py-28";
         page.related.map((r) => (
           <li>
             <a
-              href={r.href}
+              href={localizeHref(r.href, page.lang)}
               class="flex items-center justify-between py-5 font-[Geist] text-[18px] transition-colors hover:text-primary lg:text-[22px]"
             >
               <span>{r.label}</span>

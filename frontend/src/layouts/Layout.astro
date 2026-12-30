@@ -56,7 +56,7 @@ const { title, description, image, type, noindex, headerTheme, hideFooter, lang 
     <link rel="preload" href="/fonts/geist-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
   </head>
   <body>
-    <Header theme={headerTheme}/>
+    <Header theme={headerTheme} lang={lang} />
     <!-- Header is persistent across Barba transitions. Footer lives INSIDE the
          swapped container (not outside like Header) because it's conditional
          per page (hideFooter) — if it stayed persistent, that prop would only
@@ -67,6 +67,7 @@ const { title, description, image, type, noindex, headerTheme, hideFooter, lang 
         <slot />
         {!hideFooter && (
           <Footer
+            alternates={alternates}
             lang={lang}
             heading={(lang === "fr" ? footerData?.heading_fr : footerData?.heading) ?? undefined}
             ctaLabel={(lang === "fr" ? footerData?.ctaLabel_fr : footerData?.ctaLabel) ?? undefined}

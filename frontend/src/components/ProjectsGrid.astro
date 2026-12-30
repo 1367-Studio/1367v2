@@ -2,6 +2,7 @@
 interface ProjectCard {
   title: string;
   slug: string;
+  href?: string;
   excerpt?: string;
   ctaLabel?: string;
   coverImageUrl?: string;
@@ -13,12 +14,14 @@ interface Props {
   heading?: string;
   subtitle?: string;
   projects: ProjectCard[];
+  lang?: "en" | "fr";
 }
 
 const {
   heading = "Projects That\nMake an Impact",
   subtitle = "From concept to launch, we build products, platforms, and experiences that help organizations move forward.",
   projects = [],
+  lang = "en",
 } = Astro.props;
 
 // Placeholder fill for projects without a cover image yet, cycled by
@@ -49,7 +52,7 @@ const PLACEHOLDER_COLORS = ["#000000", "#4D4D4D", "#666666", "#B4B4B4"];
       projects.length > 0 ? (
         <div class="grid grid-cols-1 gap-x-4 gap-y-12 md:grid-cols-2 lg:gap-y-16">
           {projects.map((project, i) => (
-            <a href={`/projects/${project.slug}`} class="group block">
+            <a href={project.href ?? `/projects/${project.slug}`} class="group block">
               <div
                 class="aspect-square w-full overflow-hidden rounded-[8px]"
                 style={`background-color: ${PLACEHOLDER_COLORS[i % PLACEHOLDER_COLORS.length]};`}
@@ -91,7 +94,7 @@ const PLACEHOLDER_COLORS = ["#000000", "#4D4D4D", "#666666", "#B4B4B4"];
         </div>
       ) : (
         <p class="font-[Geist] text-sm text-[#666666]">
-          More projects coming soon.
+          {lang === "fr" ? "D’autres projets arrivent bientôt." : "More projects coming soon."}
         </p>
       )
     }

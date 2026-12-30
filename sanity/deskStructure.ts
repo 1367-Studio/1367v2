@@ -37,6 +37,9 @@ const deskStructure = (S: StructureBuilder) =>
             .title('Home Page')
             .items([
               S.listItem()
+                .title('French version (/fr)')
+                .child(S.editor().schemaType('homeFrSection').documentId('homeFrSection')),
+              S.listItem()
                 .title('Hero Section')
                 .child(S.editor().schemaType('heroSection').documentId('heroSection')),
               S.listItem()
