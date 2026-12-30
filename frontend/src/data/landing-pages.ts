@@ -178,7 +178,7 @@ export const landingPages: Record<string, LandingPageData> = {
     local: {
       title: "Une agence Sanity en France",
       body: "Nous travaillons depuis Marseille et Paris, en français ou en anglais, avec des équipes partout en France et à l’étranger. Les ateliers peuvent se faire sur place.",
-      lines: ["11 rue Étienne Henry Gouin, 13011 Marseille", "Paris 8e", "hello@1367studio.com · +33 7 63 85 83 88"],
+      lines: ["11 rue Étienne Henry Gouin, 13011 Marseille", "47 rue Vivienne, 75002 Paris", "hello@1367studio.com · +33 7 63 85 83 88"],
     },
     faqTitle: "Questions fréquentes",
     faqs: [
