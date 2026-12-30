@@ -1,4 +1,5 @@
 ---
+import LanguageSwitcher from "@/components/LanguageSwitcher.astro";
 import { localizeHref } from "@/lib/i18n";
 
 interface Location {
@@ -105,14 +106,7 @@ const serviceLinks = [
             </a>
           ))
         }
-        <a
-          href={otherLangHref}
-          hreflang={otherLang}
-          lang={otherLang}
-          class="font-[Geist] text-[16px] font-medium leading-[1.2] tracking-[-0.01em] text-white transition-opacity hover:opacity-60"
-        >
-          {fr ? "English" : "Français"}
-        </a>
+        <LanguageSwitcher lang={lang} otherHref={otherLangHref} />
         <button
           type="button"
           data-cookie-settings
